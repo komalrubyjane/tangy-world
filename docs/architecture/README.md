@@ -54,7 +54,7 @@ flowchart LR
 |---|---|---|
 | Frontend source files analysed | 355 JS/JSX files, about 42,300 lines | `src/` |
 | Routes | about 190 (`src/App.jsx` 136, `src/admin/AdminApp.jsx` 54), 137 lazy-loaded | [03](03-frontend-architecture.md) |
-| Database migrations | 49 (about 14,300 lines of SQL), plus 22 preflight/post-check and 33 rollback scripts | `supabase/` |
+| Database migrations | 50 (about 14,500 lines of SQL), plus 24 preflight/post-check and 34 rollback scripts | `supabase/` |
 | Database tables / views | 63 tables (all with RLS on) / 5 views | [05](05-database-architecture.md) |
 | Database functions | about 237 (205 SECURITY DEFINER, every one with a fixed `search_path`) | [05](05-database-architecture.md) |
 | RLS policies / triggers | about 198 / 125 | [05](05-database-architecture.md) |
@@ -62,9 +62,9 @@ flowchart LR
 | RPCs called from the frontend | about 100 | [06](06-api-documentation.md) |
 | External integrations | 24 | [09](09-external-integrations.md) |
 | Technologies inventoried | runtime, build, backend, testing and monitoring — see [02](02-technology-stack.md) | `package.json` |
-| Tests | 35 SQL suites (about 1,290 assertions), 21 browser E2E suites, 12 Node check scripts — none run by CI | [10](10-infrastructure-and-deployment.md) |
+| Tests | 36 SQL suites (about 1,320 assertions), 21 browser E2E suites, 12 Node check scripts — none run by CI | [10](10-infrastructure-and-deployment.md) |
 | Mermaid diagrams | 52 (51 in documents 01–14, 1 here) | this folder |
-| Audit findings | 0 critical · 3 high · 15 medium (1 fixed) · 21 low · 7 informational | [13](13-architecture-audit.md) |
+| Audit findings | 0 critical · 3 high (1 fixed) · 15 medium (1 fixed) · 21 low · 7 informational | [13](13-architecture-audit.md) |
 
 ## Current state at a glance (2026-12-10)
 
@@ -72,7 +72,7 @@ flowchart LR
 |---|---|
 | Live frontend | Vercel, project connected to `komalrubyjane/tangy-world`. The 2026-10-04 production deploy of `main` failed; live is the earlier `e491d04`, without the security headers on this branch. Whether the public domain serves this project or the older prototype is unverified. |
 | This branch | Pushed to `TangySessions/tangy-sessions` (pull request #1). No deployment or CI is connected to that repository. |
-| Database | Production Supabase at migration 0049 (0046–0049 applied by hand on 2026-12-10, as reported by the project owner). |
+| Database | Production Supabase at migration 0049 (0046–0049 applied by hand on 2026-12-10, as reported by the project owner). Migration 0050 (the H-01 double-charge fix) is written and tested, not yet applied. |
 | Edge Functions, payment and email secrets, outbox cron | Not deployed / not set, according to `docs/OPERATIONS.md` (2026-11-11). |
 | Launch mode | On by default (`src/config/launch.js`): public booking, accounts and portals show "Coming soon"; `/sessions` links to a Google Form. Admin console and check-in stay live. |
 | AI | No model is called anywhere; the "Tangy Assistant" is a rule-based matcher ([08](08-ai-ml-architecture.md)). |
@@ -82,7 +82,7 @@ flowchart LR
 
 Full evidence and fixes are in [13 — Architecture audit](13-architecture-audit.md); the roadmap is in [14](14-future-recommendations.md).
 
-1. **H-01 — double charge on a superseded checkout.** Starting a new checkout only expires the old hold; paying the old Razorpay order is then confirmed as a "late payment", creating a second booking (`0037_one_pending_hold_per_account.sql:192`, `0027_waitlist.sql:470`).
+1. **H-01 — double charge on a superseded checkout — fixed in migration 0050** (2026-12-10; apply to production with its preflight/post-check). Starting a new checkout only expires the old hold; paying the old Razorpay order used to be confirmed as a "late payment", creating a second booking. A duplicate payment now goes to payment review for a refund instead.
 2. **H-02 — production frontend is stuck on an old build** without the hardening on this branch, and the Edge Functions that payments and email need are not deployed.
 3. **H-03 — no documented backups or point-in-time recovery** for a database that holds payments, while several rollbacks delete data.
 4. **Two permission layers.** `role_permissions` + `has_permission()` drive the UI and RPCs, but 38 policies still use the older `is_admin()` / `is_staff_or_admin()` helpers ([05](05-database-architecture.md)).

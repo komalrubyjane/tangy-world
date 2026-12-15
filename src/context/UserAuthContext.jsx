@@ -17,6 +17,16 @@ function friendlySignInError(message) {
   return 'Could not sign in — please try again.';
 }
 
+function friendlySignUpError(message) {
+  const m = (message || '').toLowerCase();
+  if (m.includes('already registered') || m.includes('already exists')) return 'An account with this email already exists — sign in instead.';
+  if (m.includes('password') && (m.includes('at least') || m.includes('characters') || m.includes('weak'))) return 'Please choose a longer, stronger password (at least 8 characters).';
+  if (m.includes('invalid') && m.includes('email')) return 'Please enter a valid email address.';
+  if (m.includes('signups not allowed') || m.includes('signup is disabled')) return 'New accounts aren’t open right now — please try again later.';
+  if (m.includes('too many requests') || m.includes('rate limit')) return 'Too many attempts — please wait a moment and try again.';
+  return 'Could not create your account — please try again.';
+}
+
 export const UserAuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -118,7 +128,7 @@ export const UserAuthProvider = ({ children }) => {
       options: { data: { full_name: fullName } },
     });
     if (error) {
-      setAuthError(error.message);
+      setAuthError(friendlySignUpError(error.message));
       return false;
     }
     setIsLoginModalOpen(false);

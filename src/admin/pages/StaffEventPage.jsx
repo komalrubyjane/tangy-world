@@ -60,7 +60,7 @@ export default function StaffEventPage() {
         <Panel title="Your role">
           <KeyValue items={[
             ['Responsibility', assignment.title],
-            ['Status', <Badge status={assignment.status} />],
+            ['Status', <Badge key="status" status={assignment.status} />],
             assignment.notes && ['Notes', assignment.notes],
             ['Event phase', eventPhase(evt)],
           ]} />

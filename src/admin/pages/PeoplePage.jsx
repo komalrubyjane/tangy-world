@@ -133,7 +133,7 @@ export const EntityDrawer = ({ config, row, onClose, onSaved, inline = false }) 
       </>}>
       {row.profiles && (
         <Panel title="Linked account">
-          <KeyValue items={[['Name', row.profiles.full_name], ['Email', row.profiles.email], ['Phone', row.profiles.phone], ['Status', <Badge status={row.profiles.is_active === false ? 'deactivated' : 'active'} />]]} />
+          <KeyValue items={[['Name', row.profiles.full_name], ['Email', row.profiles.email], ['Phone', row.profiles.phone], ['Status', <Badge key="status" status={row.profiles.is_active === false ? 'deactivated' : 'active'} />]]} />
           <p className="text-[12px] text-[#E7D5A4]/60 mt-3">Role and account status are managed by a Super Admin under Users & Roles.</p>
         </Panel>
       )}

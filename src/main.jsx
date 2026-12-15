@@ -15,10 +15,11 @@ window.addEventListener('vite:preloadError', (event) => {
 })
 
 createRoot(document.getElementById('root'), {
-  // Errors an error boundary handled (AppErrorBoundary reports its own).
+  // Errors an error boundary handled (AppErrorBoundary and the page-level
+  // RouteErrorBoundary report their own).
   onCaughtError: (error, info) => {
     console.error(error)
-    if (!(info?.errorBoundary instanceof AppErrorBoundary)) {
+    if (!(info?.errorBoundary instanceof AppErrorBoundary) && !info?.errorBoundary?.constructor?.reportsOwnErrors) {
       reportError(error, { componentStack: info?.componentStack?.slice(0, 2000) })
     }
   },

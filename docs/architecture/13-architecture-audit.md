@@ -38,11 +38,11 @@ Related: [Performance and scalability](12-performance-and-scalability.md) · [Fu
 | Severity | Open | Fixed | Total |
 |---|---|---|---|
 | CRITICAL | 0 | 0 | 0 |
-| HIGH | 3 | 0 | 3 |
-| MEDIUM | 14 | 1 (M-01) | 15 |
-| LOW | 21 | 0 | 21 |
+| HIGH | 2 | 1 (H-01) | 3 |
+| MEDIUM | 12 | 3 (M-01, M-14, M-15) | 15 |
+| LOW | 15 | 6 (L-04, L-05, L-09 partly, L-15, L-16, L-17) | 21 |
 | INFORMATIONAL | 7 | 0 | 7 |
-| **Total** | **45** | **1** | **46** |
+| **Total** | **36** | **10** | **46** |
 
 | Category | Findings |
 |---|---|
@@ -63,7 +63,7 @@ Related: [Performance and scalability](12-performance-and-scalability.md) · [Fu
 
 | ID | Severity | Category | Title | Evidence (file:line) |
 |---|---|---|---|---|
-| H-01 | HIGH | reliability | Paying a superseded (expired) checkout is confirmed as a late payment, which creates a second booking and a double charge | `supabase/migrations/0027_waitlist.sql:470-471`, `0037_one_pending_hold_per_account.sql:192` |
+| H-01 | HIGH — **FIXED (0050)** | reliability | Paying a superseded (expired) checkout is confirmed as a late payment, which creates a second booking and a double charge | `supabase/migrations/0027_waitlist.sql:470-471`, `0037_one_pending_hold_per_account.sql:192` |
 | H-02 | HIGH | reliability | Production frontend is stuck: the deploy of `main` failed, live is `e491d04` with no security headers, and Edge Functions are not deployed | GitHub deployment statuses (`cbd1151` failure), `vercel.json` on `main`, `docs/OPERATIONS.md` |
 | H-03 | HIGH | reliability | No documented backups, PITR or restore drill for a payments database whose rollbacks drop data | `supabase/production-bootstrap/README.md`, `supabase/rollbacks/*.down.sql` |
 | M-01 | MEDIUM · **FIXED** | security | `partner-avatars` public bucket had no size or MIME limit (fixed in 0047 before production apply) | `supabase/migrations/0047_partner_profiles.sql:143-144` |
@@ -79,25 +79,25 @@ Related: [Performance and scalability](12-performance-and-scalability.md) · [Fu
 | M-11 | MEDIUM | security | Dual permission layer: 38 policies use `is_admin()`/`is_staff_or_admin()`, so revoking a permission does not revoke table access | `0002_*.sql:30-94`, `0017_admin_system.sql:75` |
 | M-12 | MEDIUM | reliability | No `supabase/config.toml`, so `verify_jwt` depends on remembering CLI flags at deploy time | missing `supabase/config.toml`, `docs/OPERATIONS.md:114-117` |
 | M-13 | MEDIUM | reliability | No migration creates the outbox-drain cron caller. Email delivery depends on a manual scheduler. | `0020_*.sql:2020-2027` (only `run_platform_jobs`), `docs/OPERATIONS.md` §2a |
-| M-14 | MEDIUM | reliability | A single global React error boundary: any render error blanks the whole app | `src/main.jsx:27`, `src/components/AppErrorBoundary.jsx:8` |
-| M-15 | MEDIUM | reliability | Waitlist re-join fails: the 0001 `unique (event_id, email)` was never dropped | `0001_schema.sql:124`, `0044_*.sql:47-48` |
+| M-14 | MEDIUM · **FIXED** (page-level `RouteErrorBoundary`) | reliability | A single global React error boundary: any render error blanks the whole app | `src/main.jsx:27`, `src/components/AppErrorBoundary.jsx:8` |
+| M-15 | MEDIUM · **FIXED (0051)** | reliability | Waitlist re-join fails: the 0001 `unique (event_id, email)` was never dropped | `0001_schema.sql:124`, `0044_*.sql:47-48` |
 | L-01 | LOW | security | Cron and service-key check uses non-constant-time `===` with no minimum secret length | `supabase/functions/send-notification-emails/index.ts:47` |
-| L-02 | LOW | security | `send-approval-email` escapes only `<`. Email functions authorise by role string rather than `has_permission`. | `supabase/functions/send-approval-email/index.ts:35,115` |
+| L-02 | LOW · escaping **FIXED (0052)**; role-string check open | security | `send-approval-email` escaped only `<`. Email functions authorise by role string rather than `has_permission`. | `supabase/functions/send-approval-email/index.ts:35,115` |
 | L-03 | LOW | security | CSP has `style-src 'unsafe-inline'` and a wildcard `*.supabase.co` in `connect-src` | `deploy/security-headers.mjs:16,21` |
-| L-04 | LOW | security | Raw backend error text is shown to users (sign-up, invite) | `src/context/UserAuthContext.jsx:121`, `supabase/functions/admin-invite-user/index.ts:61` |
-| L-05 | LOW | duplication | Duplicate, weaker ICS exporter with no newline escaping | `src/artist/portal/pages/CalendarPage.jsx:11` vs `src/lib/ics.js:11` |
+| L-04 | LOW · **FIXED** | security | Raw backend error text is shown to users (sign-up, invite) | `src/context/UserAuthContext.jsx:121`, `supabase/functions/admin-invite-user/index.ts:61` |
+| L-05 | LOW · **FIXED** | duplication | Duplicate, weaker ICS exporter with no newline escaping | `src/artist/portal/pages/CalendarPage.jsx:11` vs `src/lib/ics.js:11` |
 | L-06 | LOW | unused code | Unused dependencies (6× `@fullcalendar/*`, `tailwind-merge`). Package is named `temp-app` and has no `test` script. | `package.json:2,13-18,32` |
 | L-07 | LOW | duplication | Four UI kits. Two auth contexts, each with its own `onAuthStateChange` listener. | `src/admin/ui.jsx`, `src/artist/portal/kit.jsx`, `src/context/UserAuthContext.jsx:73`, `src/artist/contexts/AuthContext.jsx:58` |
 | L-08 | LOW | observability | Edge Functions log only to the console. No error tracking or alerting beyond webhook failures. | `supabase/functions/razorpay-create-order/index.ts:169,213,251` |
-| L-09 | LOW | technical debt | 65 lint warnings, including 8 `jsx-key` and 1 `exhaustive-deps` | `src/admin/pages/ApplicationsPage.jsx:131-153`, `src/hooks/useGSAPContext.js:21` |
+| L-09 | LOW · jsx-key / exhaustive-deps **FIXED** (other warnings remain) | technical debt | 65 lint warnings, including 8 `jsx-key` and 1 `exhaustive-deps` | `src/admin/pages/ApplicationsPage.jsx:131-153`, `src/hooks/useGSAPContext.js:21` |
 | L-10 | LOW | technical debt | Preflight, postcheck and rollback files for 0046–0049 are untracked in git | `supabase/preflight/0046…0049_*`, `supabase/rollbacks/0046…0049_*.down.sql` |
 | L-11 | LOW | security | `event_member_kind(event, uid)` is anon-executable and does not check `p_uid`, so it leaks membership | `0018_*.sql:125`, `0035_*.sql:252-283` |
 | L-12 | LOW | reliability | `bookings.razorpay_order_id` is not unique, and `settle_payment` picks an arbitrary row | `0007_payments.sql:16`, `0027_waitlist.sql:440+` |
 | L-13 | LOW | security | `event_artists` is world-readable, including the line-ups of draft events | `0002_*.sql:51` |
 | L-14 | LOW | observability | Role and `is_active` changes made through direct `profiles` writes are not audited | `0002_*.sql:31`, `0030_*.sql:294-330` |
-| L-15 | LOW | reliability | The verify path calls `settle_payment` with `p_amount_paise: null`, so no amount check is made there | `supabase/functions/razorpay-verify-payment/index.ts:78` |
-| L-16 | LOW | security | Ticket email HTML does not escape the event name or venue | `supabase/functions/_shared/ticketEmail.ts:70` |
-| L-17 | LOW | reliability | The approval email is triggered only from the admin's browser, and no rejection email exists | `src/admin/pages/ApplicationsPage.jsx:98,109,258`, `supabase/functions/send-approval-email/index.ts` |
+| L-15 | LOW · **FIXED** | reliability | The verify path calls `settle_payment` with `p_amount_paise: null`, so no amount check is made there | `supabase/functions/razorpay-verify-payment/index.ts:78` |
+| L-16 | LOW · **FIXED** | security | Ticket email HTML does not escape the event name or venue | `supabase/functions/_shared/ticketEmail.ts:70` |
+| L-17 | LOW · **FIXED (0052)** | reliability | The approval email is triggered only from the admin's browser, and no rejection email exists | `src/admin/pages/ApplicationsPage.jsx:98,109,258`, `supabase/functions/send-approval-email/index.ts` |
 | L-18 | LOW | security | 99 SECURITY DEFINER RPCs (including write RPCs) remain EXECUTE-able by `anon`, guarded only internally | `0035_*.sql:267-283` |
 | L-19 | LOW | scalability | Admin search uses wildcard `ilike` with no `pg_trgm` index | `0048_admin_search_people.sql:36,40,50` |
 | L-20 | LOW | unused code | Dead code: about 14 `isMockAuth` branches, 5 unreachable service modules, `ArtistProtectedRoute`, 15 empty page folders | `src/config/auth.js:12`, `src/services/eventService.js`, `src/artist/components/ArtistProtectedRoute.jsx` |
@@ -117,6 +117,7 @@ Note on file names: `0002_*.sql`, `0018_*.sql` and similar stand for the single 
 ## 4. HIGH
 
 ### H-01 — Paying a superseded checkout creates a second confirmed booking (double charge)
+- **Status:** **Fixed in migration 0050** (`supabase/migrations/0050_no_double_charge_on_superseded_checkout.sql`, tested by `supabase/tests/superseded_checkout_payment.test.sql`; apply to production with its preflight/post-check). A payment for an expired/failed booking is now sent to payment review when the same purchaser (account, or email for guests) has a *later* confirmed booking for the session, or when the booking was released because an earlier checkout was paid; otherwise the purchaser's later unpaid holds are released (after the capacity check) and the paid booking stands. Earlier purchases never block. The description below is the original finding.
 - **Category:** reliability (payments) · **Effort:** M
 - **Evidence**
   - `0037_one_pending_hold_per_account.sql:192`: `update bookings set status = 'expired', expired_at = now() where id = v_existing.id;` The old Razorpay order is still payable.
@@ -230,6 +231,7 @@ Note on file names: `0002_*.sql`, `0018_*.sql` and similar stand for the single 
 - **Recommendation.** Add boundaries around the route outlet in `App.jsx`, the `AdminShell` outlet, the portal and artist shells, and the home sections. Reuse `reportError` for each.
 
 ### M-15 — Waitlist re-join fails with a unique violation
+- **Status:** **Fixed in migration 0051** (`supabase/migrations/0051_waitlist_rejoin.sql`, tested by `supabase/tests/waitlist_rejoin.test.sql`; apply to production with its preflight/post-check). The 0001 `unique (event_id, email)` constraint is dropped; one active entry per account is still enforced by `join_waitlist` and `waitlist_one_active_per_user`. The description below is the original finding.
 - **Category:** reliability (functional bug) · **Effort:** S
 - **Evidence.** `0001_schema.sql:124` declares `unique (event_id, email)` on `waitlist`, and no migration drops it (0027 drops only the quantity, status and offer checks). `0044:47-48` always does `insert into waitlist (event_id, user_id, name, email, …)`.
 - **Impact.** A person whose earlier entry for the event was left, expired or converted cannot join again, even though `expire_waitlist_offers` tells them they can.

@@ -274,6 +274,15 @@ await ticketEmail(b.id, admin, true);
 r = await drain();
 check(mail.length === 1 && rowsFor(b)[0].status === 'skipped' && r.json.skipped === 1, 'admin resent before the drain ran → queued row skipped, no duplicate');
 
+fresh();
+db.events[0].name = 'Ragas & <b>Rain</b>';
+db.events[0].venue = 'Stepwell <img src=x onerror=alert(1)>';
+b = newBooking(9);
+await webhook('payment.captured', 'order_9', 'pay_9');
+await drain();
+check(mail.length === 1 && mail[0].html.includes('Ragas &amp; &lt;b&gt;Rain&lt;/b&gt;') && mail[0].html.includes('Stepwell &lt;img src=x')
+  && !mail[0].html.includes('<img src=x') && !mail[0].html.includes('<b>Rain'), 'event name and venue are HTML-escaped in the ticket email (L-16)');
+
 // ---------------------------------------------------------------- 6
 print('== 6. privacy');
 const allLogs = logs.join('\n');

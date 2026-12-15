@@ -58,6 +58,14 @@ globalThis.__createClient = (_url, key, opts) => ({
     rpcCalls.push([key === env.SUPABASE_ANON_KEY ? 'caller' : 'service', name, args]);
     if (db.failRpc) return { data: null, error: { code: '08006', message: 'connection lost' } };
     if (name === 'is_assigned_to_event') return { data: uid ? isAssigned(uid, args.p_event_id) : false, error: null };
+    // claim_application_email (0052), service role only — as in the SQL.
+    if (name === 'claim_application_email') {
+      if (key !== env.SUPABASE_SERVICE_ROLE_KEY) return { data: null, error: { code: '42501', message: 'permission denied' } };
+      const n = db.application_notifications.find((x) => x.id === args.p_id);
+      if (!n) return { data: 'not_found', error: null };
+      if (['pending', 'failed'].includes(n.status) || (args.p_force && n.status === 'sent')) { n.status = 'sending'; return { data: 'claimed', error: null }; }
+      return { data: n.status === 'sent' ? 'already_sent' : 'in_progress', error: null };
+    }
     return { data: null, error: { code: '42883', message: `unknown rpc ${name}` } };
   },
   auth: {

@@ -1,4 +1,5 @@
 import { lazy, Suspense } from 'react';
+import { RouteErrorBoundary } from '../components/RouteErrorBoundary';
 import { Routes, Route, Navigate, useSearchParams, useParams } from 'react-router-dom';
 import { AdminSessionProvider, useAdminSession } from './AdminSession';
 import { AdminGate } from './AdminGate';
@@ -69,6 +70,7 @@ export const AdminApp = () => (
     <AdminGate>
       <ToastProvider>
         <AdminShell>
+          <RouteErrorBoundary area="admin" compact homeHref="/admin-portal" homeLabel="Dashboard">
           <Suspense fallback={<Skeleton rows={8} />}>
             <Routes>
               <Route index element={<Guard requires={P.DASHBOARD}><DashboardIndex /></Guard>} />
@@ -127,6 +129,7 @@ export const AdminApp = () => (
               <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>
+          </RouteErrorBoundary>
         </AdminShell>
       </ToastProvider>
     </AdminGate>

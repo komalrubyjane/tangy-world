@@ -29,19 +29,18 @@ function fmtDate(d: string | null): string {
 }
 
 function emailHtml({ attendeeName, event, booking, tickets }: { attendeeName: string; event: any; booking: any; tickets: any[] }) {
-  const safeName = String(attendeeName).replace(/</g, '&lt;');
   const tierLabel = TIER_LABELS[booking.tier] || booking.tier || 'General Admission';
   // The booking's ONE QR (0023) is attached as booking-pass.png, not embedded
   // inline — CID inline-image embedding support varies by email
   // provider/client and wasn't something that could be verified live, so
   // this degrades safely to "open the attachment" everywhere rather than
-  // risking a broken inline image in some clients. Attendee names are
-  // user-entered, so they are escaped.
-  const esc = (v: string) => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  // risking a broken inline image in some clients. Every value is escaped:
+  // attendee names are user-entered, and event fields are admin-entered (L-16).
+  const esc = (v: unknown) => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const ticketRows = tickets.map((t: any, i: number) => `
     <tr>
       <td style="padding:8px 0;border-top:1px dashed rgba(17,16,12,0.3);font-family:Courier,monospace;font-size:12px;color:#11100C;">
-        ${i + 1}. <strong>${esc(t.attendee_name || `Guest ${i + 1}`)}</strong> <span style="opacity:0.6;">· ${t.ticket_number}</span>
+        ${i + 1}. <strong>${esc(t.attendee_name || `Guest ${i + 1}`)}</strong> <span style="opacity:0.6;">· ${esc(t.ticket_number)}</span>
       </td>
     </tr>`).join('');
 
@@ -60,17 +59,17 @@ function emailHtml({ attendeeName, event, booking, tickets }: { attendeeName: st
             </tr>
             <tr>
               <td style="padding:24px 32px;color:#11100C;">
-                <p style="margin:0 0 14px 0;font-size:15px;">Hi ${safeName},</p>
-                <p style="margin:0 0 18px 0;font-size:14px;line-height:1.6;">Your booking for <strong>${event?.name || 'the session'}</strong> is confirmed.</p>
+                <p style="margin:0 0 14px 0;font-size:15px;">Hi ${esc(attendeeName)},</p>
+                <p style="margin:0 0 18px 0;font-size:14px;line-height:1.6;">Your booking for <strong>${esc(event?.name || 'the session')}</strong> is confirmed.</p>
 
                 <table role="presentation" width="100%" style="background-color:#F5E9C9;border:2px solid #11100C;margin-bottom:18px;">
                   <tr><td style="padding:16px;font-family:Courier,monospace;font-size:12px;color:#11100C;">
-                    <div><strong>Event:</strong> ${event?.name || '—'}</div>
-                    <div><strong>Date:</strong> ${fmtDate(event?.event_date)} ${event?.event_time || ''}</div>
-                    <div><strong>Venue:</strong> ${event?.venue || '—'}</div>
-                    <div><strong>Tier:</strong> ${tierLabel}</div>
+                    <div><strong>Event:</strong> ${esc(event?.name || '—')}</div>
+                    <div><strong>Date:</strong> ${esc(fmtDate(event?.event_date))} ${esc(event?.event_time || '')}</div>
+                    <div><strong>Venue:</strong> ${esc(event?.venue || '—')}</div>
+                    <div><strong>Tier:</strong> ${esc(tierLabel)}</div>
                     <div><strong>Quantity:</strong> ${booking.quantity}</div>
-                    <div><strong>Booking reference:</strong> ${booking.registration_code}</div>
+                    <div><strong>Booking reference:</strong> ${esc(booking.registration_code)}</div>
                     <div><strong>Amount paid:</strong> ₹${booking.amount}</div>
                   </td></tr>
                 </table>

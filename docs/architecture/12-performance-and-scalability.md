@@ -236,7 +236,7 @@ sequenceDiagram
 
 **Throughput ceiling.** Because the event row lock is held for the whole `create_pending_booking` transaction (validation, `expire_stale_bookings()`, quote, inserts and audit), checkout throughput for **one** event is bounded by 1 / (transaction time). The Razorpay HTTP call happens **outside** that transaction, in the Edge Function, which is the right design. At an estimated 10–30 ms per transaction, that is roughly 30–100 holds/s per event. This is ample for venue-sized capacities of tens to hundreds of seats, but a hot drop will queue on the lock and some requests may hit PostgREST or Edge timeouts. These figures are **estimates, not measured**. `scripts/test-concurrency.sh` and `scripts/test-pending-holds-concurrency.sh` prove correctness, not throughput.
 
-**Known defect under concurrency.** H-01 in [13](13-architecture-audit.md): paying a superseded (expired) order is confirmed as a late payment when seats are free, which creates a second confirmed booking.
+**Known defect under concurrency (fixed in migration 0050).** H-01 in [13](13-architecture-audit.md): paying a superseded (expired) order is confirmed as a late payment when seats are free, which creates a second confirmed booking.
 
 ---
 

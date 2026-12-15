@@ -156,8 +156,11 @@ if (!existsSync(chromePath)) {
     let loads = 0;
     stale.on('load', () => { loads++; });
     await stale.goto(`${URL0}/about`, { waitUntil: 'load' });
-    const shown = await stale.locator('[data-app-error]').waitFor({ timeout: 20000 }).then(() => true, () => false);
-    const text = shown ? await stale.locator('[data-app-error]').innerText() : '';
+    // The page-level RouteErrorBoundary catches it now (the dock stays); the
+    // whole-app screen is the fallback outside a page. Either is correct.
+    const errorScreen = stale.locator('[data-route-error], [data-app-error]').first();
+    const shown = await errorScreen.waitFor({ timeout: 20000 }).then(() => true, () => false);
+    const text = shown ? await errorScreen.innerText() : '';
     check(shown && /has been updated/i.test(text) && loads === 2, `missing chunk after a deployment: one automatic reload, then a "Reload" screen instead of a blank page (loads=${loads})`);
     await stale.close();
   } finally {

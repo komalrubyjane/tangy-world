@@ -578,7 +578,7 @@ On `CHANNEL_ERROR` or `TIMED_OUT`, the channel is removed and polling continues.
 
 | ID | Issue | Where |
 |---|---|---|
-| H-01 | Paying a superseded (expired) checkout is accepted as a late payment, which can double-charge and issue a second set of tickets | `0037_one_pending_hold_per_account.sql`, `0027_waitlist.sql` `settle_payment` |
+| H-01 | Paying a superseded (expired) checkout is accepted as a late payment (**fixed in 0050**), which can double-charge and issue a second set of tickets | `0037_one_pending_hold_per_account.sql`, `0027_waitlist.sql` `settle_payment` |
 | M-04 | No rate limiting on Edge Functions; unlimited forced ticket-email resends by the owner | `send-ticket-email` |
 | M-05 | Webhook payload shapes not verified against live Razorpay | `razorpay-webhook/index.ts:25-33` |
 | M-06 | Floating `esm.sh/@supabase/supabase-js@2` import | all functions |

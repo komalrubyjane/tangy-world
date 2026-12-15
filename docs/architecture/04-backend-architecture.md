@@ -442,7 +442,7 @@ Realtime publication `supabase_realtime`: `conversations`, `messages` (0008), `n
 | 2 | No `supabase/config.toml`; `--no-verify-jwt` must be remembered | A redeploy without the flag breaks the webhook/cron with gateway 401s | `supabase/README.md` |
 | 3 | Email drain cron not provisioned by migrations | Notification emails accumulate in `email_outbox` | `docs/OPERATIONS.md` §2a |
 | 4 | Approval emails triggered only client-side; no rejection email sender | An admin browser failure delays approval email until manual resend | `send-approval-email` |
-| 5 | Superseded-checkout late payment can confirm a second booking (H-01) | Double charge requiring manual refund | [07 register](07-authentication-and-security.md#vulnerability-register) |
+| 5 | Superseded-checkout late payment can confirm a second booking (H-01, **fixed in 0050**) | Double charge requiring manual refund | [07 register](07-authentication-and-security.md#vulnerability-register) |
 | 6 | No rate limiting in Edge Functions; owner can `force` ticket email resends | Resend quota abuse | [07 register](07-authentication-and-security.md#vulnerability-register) |
 | 7 | Floating `esm.sh/@supabase/supabase-js@2` imports, no lockfile | Non-reproducible deploys, supply chain | all functions |
 | 8 | Webhook payload shapes unverified against live Razorpay | Captured payments might not settle | `razorpay-webhook/index.ts:25-33` |

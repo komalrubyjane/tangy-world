@@ -18,6 +18,10 @@ export const useGSAPContext = (callback, dependencies = []) => {
     }, comp.current);
 
     return () => ctx.revert();
+    // The caller chooses the dependencies (the same contract as useEffect);
+    // `callback` is deliberately not one, so an inline function doesn't
+    // re-run the animation on every render.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, validDeps);
 
   return comp;

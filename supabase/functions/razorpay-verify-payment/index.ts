@@ -8,6 +8,34 @@ import { handleOptions, jsonResponse } from '../_shared/cors.ts';
 import { hmacSha256Hex, timingSafeEqual, requireSecret } from '../_shared/crypto.ts';
 import { enqueueTicketEmail } from '../_shared/ticketEmail.ts';
 
+// Looks the payment up at Razorpay (audit L-15), so the amount actually paid
+// is checked here too, not only on the webhook path. Returns
+//   { ok: true, amount }        a paid payment for this order (amount in paise)
+//   { ok: false, reason }       Razorpay says it isn't (wrong order / not paid)
+//   { ok: null }                lookup unavailable (no key id, network, 5xx)
+// A null result keeps the previous behaviour — the HMAC signature already
+// proves the payment, and the webhook still checks the amount — so a brief
+// Razorpay API outage never blocks a genuine customer's confirmation.
+async function lookUpPayment(paymentId: string, orderId: string, keySecret: string):
+  Promise<{ ok: true; amount: number } | { ok: false; reason: string } | { ok: null }> {
+  const keyId = Deno.env.get('RAZORPAY_KEY_ID');
+  if (!keyId) return { ok: null };
+  try {
+    const res = await fetch(`https://api.razorpay.com/v1/payments/${encodeURIComponent(paymentId)}`, {
+      headers: { Authorization: `Basic ${btoa(`${keyId}:${keySecret}`)}` },
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!res.ok) return { ok: null };
+    const payment = await res.json();
+    if (payment?.order_id !== orderId) return { ok: false, reason: 'order' };
+    if (!['captured', 'authorized'].includes(payment?.status)) return { ok: false, reason: 'status' };
+    const amount = Number(payment?.amount);
+    return Number.isFinite(amount) ? { ok: true, amount } : { ok: null };
+  } catch {
+    return { ok: null };
+  }
+}
+
 Deno.serve(async (req) => {
   // Answers with this request's origin when it is allowed (_shared/cors.ts).
   const json = (body: unknown, status = 200) => jsonResponse(req, body, status);
@@ -71,18 +99,31 @@ Deno.serve(async (req) => {
       return json({ error: 'Payment signature verification failed.' }, 400);
     }
 
+    const payment = await lookUpPayment(String(razorpay_payment_id), String(razorpay_order_id), keySecret);
+    if (payment.ok === false) {
+      // A valid signature, but Razorpay doesn't show a completed payment for
+      // this order yet: settle nothing here. If it completes, the webhook
+      // confirms the booking.
+      return json({ error: 'We could not confirm this payment yet. If you were charged, your booking will be confirmed automatically within a few minutes — please don’t pay again.', pending: true }, 409);
+    }
+    if (payment.ok === null) console.warn('razorpay-verify-payment: payment lookup unavailable; settling on the signature (the webhook re-checks the amount)');
+
     // settle_payment (0026) decides: pending -> confirmed (+ tickets); a
-    // late payment is accepted only if the seats are still free; anything
-    // else is held for finance review instead of creating an invalid booking.
+    // late payment is accepted only if the seats are still free; a paid
+    // amount that differs from the booking total, or anything else unusual, is
+    // held for finance review instead of creating an invalid booking.
     const { data: settled, error: settleError } = await admin.rpc('settle_payment', {
-      p_order_id: razorpay_order_id, p_payment_id: razorpay_payment_id, p_amount_paise: null, p_source: 'verify',
+      p_order_id: razorpay_order_id, p_payment_id: razorpay_payment_id, p_amount_paise: payment.ok ? payment.amount : null, p_source: 'verify',
     });
     if (settleError) {
       console.error('settle_payment failed', settleError.message);
       return json({ error: 'Could not confirm booking — contact support with your payment ID.' }, 500);
     }
     if (settled?.result === 'needs_review') {
-      return json({ error: 'We received your payment, but these seats are no longer available. Our team will contact you about a refund or a new seat.', review: true }, 409);
+      const amountIssue = /does not match the booking total/.test(String(settled?.reason ?? ''));
+      return json({ error: amountIssue
+        ? 'We received your payment, but the amount doesn’t match this booking. Our team has been alerted and will contact you to sort it out.'
+        : 'We received your payment, but these seats are no longer available. Our team will contact you about a refund or a new seat.', review: true }, 409);
     }
     await queueTicketEmail();
     const { data: confirmed } = await admin.from('bookings').select('*').eq('id', booking_id).single();

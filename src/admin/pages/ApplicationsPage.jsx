@@ -80,11 +80,14 @@ const ApplicationDrawer = ({ app, reviewer, onClose, onChanged, inline = false }
   const { can } = useAdminSession();
   const toast = useToast();
   const sendEmails = useSetting('notifications.send_approval_emails', true);
+  const sendRejectionEmails = useSetting('notifications.send_rejection_emails', true);
   const [dialog, setDialog] = useState(null);
+  // Which decision email belongs to the current status, if any.
+  const emailKind = app.status === 'approved' ? 'approval' : app.status === 'rejected' ? 'rejection' : null;
   const notification = useAsync(async () => {
-    if (!app.user_id) return null;
+    if (!app.user_id || !emailKind) return null;
     const { data } = await supabase.from('application_notifications').select('status, error, sent_at')
-      .eq('source_table', app.source_table).eq('source_id', app.id).eq('notification_type', 'approval').maybeSingle();
+      .eq('source_table', app.source_table).eq('source_id', app.id).eq('notification_type', emailKind).maybeSingle();
     return data;
   }, [app.id, app.status]);
 
@@ -95,21 +98,28 @@ const ApplicationDrawer = ({ app, reviewer, onClose, onChanged, inline = false }
     await adminApi.approveApplication(app.source_table, app.id, notes);
     toast(`${app.applicant_name} approved`);
     if (app.user_id && sendEmails) {
-      const res = await notificationService.sendApprovalEmail(app.source_table, app.id);
-      if (!res.success) toast(`Approved, but the email failed: ${res.error}`, 'bad');
+      const res = await notificationService.sendDecisionEmail(app.source_table, app.id, { kind: 'approval' });
+      if (!res.success) toast(`Approved. The email couldn't be sent just now (${res.error}); it stays queued and is retried automatically.`, 'bad');
     }
     onChanged();
   };
   const reject = async ({ reason }) => {
     await adminApi.rejectApplication(app.source_table, app.id, reason);
     toast(`${app.applicant_name} rejected`);
+    if (app.user_id && sendRejectionEmails) {
+      const res = await notificationService.sendDecisionEmail(app.source_table, app.id, { kind: 'rejection' });
+      if (!res.success) toast(`Rejected. The email couldn't be sent just now (${res.error}); it stays queued and is retried automatically.`, 'bad');
+    }
     onChanged();
   };
   const resend = async () => {
-    const res = await notificationService.sendApprovalEmail(app.source_table, app.id, { force: true });
-    toast(res.success ? 'Approval email sent' : res.error || 'Could not send email', res.success ? 'good' : 'bad');
+    const force = notification.data?.status === 'sent';
+    const res = await notificationService.sendDecisionEmail(app.source_table, app.id, { kind: emailKind, force });
+    toast(res.success ? (res.inProgress ? 'The email is being sent right now' : 'Email sent') : res.error || 'Could not send email', res.success ? 'good' : 'bad');
     notification.reload();
   };
+  const emailLabel = emailKind === 'rejection' ? 'Rejection email' : 'Approval email';
+  const emailStatus = notification.data?.status;
 
   return (
     <Drawer
@@ -128,7 +138,7 @@ const ApplicationDrawer = ({ app, reviewer, onClose, onChanged, inline = false }
       <Panel title="Applicant">
         <KeyValue items={[
           ['Name', app.applicant_name],
-          ['Email', app.applicant_email ? <a className="underline" href={`mailto:${app.applicant_email}`}>{app.applicant_email}</a> : null],
+          ['Email', app.applicant_email ? <a key="email" className="underline" href={`mailto:${app.applicant_email}`}>{app.applicant_email}</a> : null],
           app.phone && ['Phone', app.phone],
           ['Type', TYPE_LABEL[app.type] || app.type],
           ['On approval', app.user_id ? ROLE_ON_APPROVAL[app.type] : 'Status only — applicant has no account to activate'],
@@ -136,7 +146,7 @@ const ApplicationDrawer = ({ app, reviewer, onClose, onChanged, inline = false }
       </Panel>
       {details.length > 0 && (
         <Panel title="Application details">
-          <KeyValue items={details.map(([k, v]) => [DETAIL_LABELS[k] || k, <span className="whitespace-pre-line">{String(v)}</span>])} />
+          <KeyValue items={details.map(([k, v]) => [DETAIL_LABELS[k] || k, <span key={k} className="whitespace-pre-line">{String(v)}</span>])} />
         </Panel>
       )}
       <Panel title="Review">
@@ -144,14 +154,17 @@ const ApplicationDrawer = ({ app, reviewer, onClose, onChanged, inline = false }
           <p className="text-[13px] text-[#E7D5A4]/60">{can(P.APPLICATIONS_REVIEW) ? 'Awaiting review.' : "You can view applications but your role can't approve or reject them."}</p>
         ) : (
           <KeyValue items={[
-            ['Decision', <Badge status={app.status} />],
+            ['Decision', <Badge key="decision" status={app.status} />],
             ['Reviewer', reviewer || '—'],
             ['Reviewed', fmt.dateTime(app.reviewed_at)],
             app.review_notes && ['Notes', app.review_notes],
             app.decision_reason && ['Reason', app.decision_reason],
-            app.status === 'approved' && app.user_id && ['Approval email', notification.data ? (
-              <span className="inline-flex items-center gap-2"><Badge status={notification.data.status === 'sent' ? 'confirmed' : notification.data.status}>{notification.data.status}</Badge>
-                {notification.data.status === 'failed' && can(P.APPLICATIONS_REVIEW) && <Button size="sm" onClick={resend}>Resend</Button>}
+            emailKind && app.user_id && [emailLabel, notification.data ? (
+              <span key="email-status" className="inline-flex flex-wrap items-center gap-2">
+                <Badge status={emailStatus === 'sent' ? 'confirmed' : emailStatus}>{emailStatus === 'pending' ? 'queued' : emailStatus}</Badge>
+                {emailStatus === 'sent' && notification.data.sent_at && <span className="text-[12px] text-[#E7D5A4]/55">{fmt.dateTime(notification.data.sent_at)}</span>}
+                {emailStatus === 'failed' && notification.data.error && <span className="text-[12px] text-[#E7D5A4]/55">{notification.data.error}</span>}
+                {['pending', 'failed'].includes(emailStatus) && can(P.APPLICATIONS_REVIEW) && <Button size="sm" onClick={resend}>{emailStatus === 'failed' ? 'Resend' : 'Send now'}</Button>}
               </span>
             ) : '—'],
           ]} />
@@ -172,10 +185,10 @@ const ApplicationDrawer = ({ app, reviewer, onClose, onChanged, inline = false }
       {dialog === 'reject' && (
         <ConfirmDialog
           title={`Reject ${app.applicant_name}?`}
-          message="The application is closed and kept on record. This can't be undone from the console."
+          message={`The application is closed and kept on record. This can't be undone from the console.${app.user_id && sendRejectionEmails ? ' The applicant is emailed, including the reason below.' : ''}`}
           confirmLabel="Reject"
           tone="danger"
-          fields={[{ name: 'reason', label: 'Reason', required: true, multiline: true, autoFocus: true }]}
+          fields={[{ name: 'reason', label: 'Reason (shared with the applicant)', required: true, multiline: true, autoFocus: true }]}
           onConfirm={reject}
           onClose={() => setDialog(null)}
         />
@@ -222,6 +235,7 @@ export default function ApplicationsPage() {
   // approve/reject RPCs as the drawer), failures stay selected for a retry.
   const canReview = can(P.APPLICATIONS_REVIEW);
   const sendEmails = useSetting('notifications.send_approval_emails', true);
+  const sendRejectionEmails = useSetting('notifications.send_rejection_emails', true);
   const sendEmailsNote = sendEmails ? ' and sends the approval email to those with an account' : '';
   const [selected, setSelected] = useState(() => new Map());
   const [bulk, setBulk] = useState(null);
@@ -253,9 +267,11 @@ export default function ApplicationsPage() {
         if (kind === 'approve') await adminApi.approveApplication(a.source_table, a.id, notes);
         else await adminApi.rejectApplication(a.source_table, a.id, reason);
       } catch { failed.set(a.id, a); continue; }
-      // Same as approving from the drawer: the email follows a successful approval.
-      if (kind === 'approve' && a.user_id && sendEmails) {
-        const res = await notificationService.sendApprovalEmail(a.source_table, a.id).catch(() => ({ success: false }));
+      // Same as the drawer: the email follows a successful decision (and stays
+      // queued on the server if this immediate send fails).
+      if (a.user_id && (kind === 'approve' ? sendEmails : sendRejectionEmails)) {
+        const res = await notificationService.sendDecisionEmail(a.source_table, a.id, { kind: kind === 'approve' ? 'approval' : 'rejection' })
+          .catch(() => ({ success: false }));
         if (!res.success) emailFailures += 1;
       }
     }
@@ -266,7 +282,7 @@ export default function ApplicationsPage() {
     const verb = kind === 'approve' ? 'approved' : 'rejected';
     if (failed.size) toast(`${ok} ${verb}; ${failed.size} could not be ${verb} and ${failed.size === 1 ? 'is' : 'are'} still selected.`, 'bad');
     else toast(`${ok} application${ok === 1 ? '' : 's'} ${verb}`);
-    if (emailFailures) toast(`${emailFailures} approval email${emailFailures === 1 ? '' : 's'} failed — resend from each application.`, 'bad');
+    if (emailFailures) toast(`${emailFailures} email${emailFailures === 1 ? '' : 's'} couldn't be sent just now; they stay queued and are retried automatically.`, 'bad');
   };
 
   const columns = [
@@ -328,10 +344,10 @@ export default function ApplicationsPage() {
       {bulk === 'reject' && (
         <ConfirmDialog
           title={`Reject ${selected.size} application${selected.size === 1 ? '' : 's'}?`}
-          message="Each application is closed and kept on record. This can't be undone from the console."
+          message={`Each application is closed and kept on record. This can't be undone from the console.${sendRejectionEmails ? ' Applicants with an account are emailed, including the reason below.' : ''}`}
           confirmLabel={`Reject ${selected.size}`}
           tone="danger"
-          fields={[{ name: 'reason', label: 'Reason (sent with each)', required: true, multiline: true, autoFocus: true }]}
+          fields={[{ name: 'reason', label: 'Reason (shared with each applicant)', required: true, multiline: true, autoFocus: true }]}
           onConfirm={(v) => runBulk('reject', v)}
           onClose={() => setBulk(null)}
         />

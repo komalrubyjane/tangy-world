@@ -1,5 +1,6 @@
 /* global __TANGY_DEV_TOOLS__ */
 import { useState, useCallback, lazy, Suspense } from 'react';
+import { RouteErrorBoundary } from './components/RouteErrorBoundary';
 import { BrowserRouter, Routes, Route, Navigate, useNavigate, useLocation, useParams } from 'react-router-dom';
 import { LEGACY_TAB as ARTIST_LEGACY_TAB, isArtistWorkspace } from './artist/portal/portalNav';
 import { ScrollToTop } from './components/layout/ScrollToTop';
@@ -381,6 +382,7 @@ export default function App() {
               <ScrollToTop />
               <GlobalOverlays />
               {TEAM_REVIEW_MODE && <ReviewStripMount />}
+              <RouteErrorBoundary area="site">
               <Suspense fallback={<RouteFallback />}>
               <Routes>
                 {/* PUBLIC WEBSITE HOMEPAGE */}
@@ -591,6 +593,7 @@ export default function App() {
                 <Route path="*" element={<NotFoundPage />} />
               </Routes>
               </Suspense>
+              </RouteErrorBoundary>
             </BrowserRouter>
           </CursorProvider>
         </LenisProvider>

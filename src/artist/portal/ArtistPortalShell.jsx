@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { NavLink, Navigate, Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { RouteErrorBoundary } from '../../components/RouteErrorBoundary';
 import { AuthProvider, useAuth } from '../contexts/AuthContext';
 import { useFocusTrap } from '../../hooks/useFocusTrap';
 import { useNotifications } from '../../portal/useNotifications';
@@ -113,7 +114,9 @@ function PortalFrame() {
         </header>
 
         <main id="artist-main" tabIndex={-1} className="px-4 sm:px-6 lg:px-10 py-6 lg:py-10 max-w-6xl outline-none">
-          <Outlet />
+          <RouteErrorBoundary area="artist-portal" compact homeHref="/artist/dashboard" homeLabel="Dashboard">
+            <Outlet />
+          </RouteErrorBoundary>
         </main>
       </div>
 

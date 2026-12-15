@@ -13,6 +13,7 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { sendEmail, notificationHtml, emailConfig } from '../_shared/email.ts';
 import { TICKET_EMAIL_TYPE, buildTicketEmail, markTicketEmail } from '../_shared/ticketEmail.ts';
+import { APPLICATION_EMAIL_TYPE, applicationEmailNotificationId, deliverApplicationEmail } from '../_shared/applicationEmail.ts';
 
 const ACTION_LABEL: Record<string, string> = {
   'message.new': 'Read message',
@@ -72,6 +73,12 @@ Deno.serve(async (req) => {
       if (result === 'sent') sent++; else if (result === 'failed') failed++; else skipped++;
       continue;
     }
+    if (row.notification_type === APPLICATION_EMAIL_TYPE) {
+      // Approval / rejection email queued by 0052 for an admin's decision.
+      const result = await sendApplicationRow(admin, row, siteUrl);
+      if (result === 'sent') sent++; else if (result === 'failed') failed++; else skipped++;
+      continue;
+    }
     const actionUrl = row.link && row.link.startsWith('/') ? `${siteUrl}${row.link}` : null;
     const result = await sendEmail({
       to: row.to_email,
@@ -115,4 +122,25 @@ async function sendTicketRow(admin: any, row: any): Promise<'sent' | 'failed' | 
   await admin.rpc('complete_email', { p_id: row.id, p_ok: result.ok, p_error: result.error ?? null });
   await markTicketEmail(admin, booking.id, result.ok, result.error);
   return result.ok ? 'sent' : 'failed';
+}
+
+// One queued application decision email. The application_notifications row
+// is the source of truth: if an admin already sent it from the console (or a
+// Resend did), the queue row is skipped; a failure goes back to the queue
+// (up to 5 attempts, then 'failed'; the admin can resend from Applications).
+// deno-lint-ignore no-explicit-any
+async function sendApplicationRow(admin: any, row: any, siteUrl: string): Promise<'sent' | 'failed' | 'skipped'> {
+  const out = await deliverApplicationEmail(admin, applicationEmailNotificationId(row.dedupe_key), { siteUrl });
+  if (out.result === 'sent' || out.result === 'failed') {
+    await admin.rpc('complete_email', { p_id: row.id, p_ok: out.result === 'sent', p_error: out.error ?? null });
+    return out.result;
+  }
+  if (out.result === 'in_progress') {
+    // An admin's immediate send holds it right now: try again on the next run.
+    await admin.rpc('complete_email', { p_id: row.id, p_ok: false, p_error: 'Being sent from the console.' });
+    return 'skipped';
+  }
+  const reason = out.result === 'already_sent' ? 'Already sent from the console.' : 'Application email record not found.';
+  await admin.from('email_outbox').update({ status: 'skipped', locked_at: null, last_error: reason }).eq('id', row.id);
+  return 'skipped';
 }

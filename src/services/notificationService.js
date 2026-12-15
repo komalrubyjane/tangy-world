@@ -21,15 +21,18 @@ export const notificationService = {
     return map;
   },
 
-  // Triggers (or re-triggers, with force:true) the approval email for one
-  // application. Called right after the approve_* RPC succeeds.
-  async sendApprovalEmail(sourceTable, sourceId, { force = false } = {}) {
+  // Sends (or re-sends, with force:true) the decision email for one
+  // application right away: kind 'approval' or 'rejection'. Called right after
+  // the approve/reject RPC succeeds and by the Send / Resend button. The same
+  // email is also queued on the server (0052), so if this call fails the
+  // queue still delivers it; the two never both send it.
+  async sendDecisionEmail(sourceTable, sourceId, { kind = 'approval', force = false } = {}) {
     if (!isSupabaseConfigured) return { success: false, error: 'Not configured.' };
     const { data, error } = await supabase.functions.invoke('send-approval-email', {
-      body: { source_table: sourceTable, source_id: sourceId, force },
+      body: { source_table: sourceTable, source_id: sourceId, notification_type: kind, force },
     });
     if (error) return { success: false, error: error.message || 'Could not send email.' };
     if (data?.error) return { success: false, error: data.error };
-    return { success: true, alreadySent: !!data?.already_sent };
+    return { success: true, alreadySent: !!data?.already_sent, inProgress: !!data?.in_progress };
   },
 };

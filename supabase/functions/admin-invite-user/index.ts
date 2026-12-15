@@ -57,8 +57,12 @@ Deno.serve(async (req) => {
       p_email: email, p_full_name: fullName, p_role: role, p_token_hash: tokenHash,
     });
     if (inviteError) {
-      // 42501 = the database refused the inviter's permission.
-      return json({ error: inviteError.message || 'Could not create the invitation.' }, inviteError.code === '42501' ? 403 : 400);
+      // 42501 = the database refused the inviter's permission. Messages that
+      // create_account_invitation raises itself (P0001, e.g. "already has an
+      // account") are written for admins and shown as they are; anything else
+      // (constraint names, SQL) is replaced by a generic message (audit L-04).
+      const ours = inviteError.code === 'P0001' || inviteError.code === '42501';
+      return json({ error: (ours && inviteError.message) || 'Could not create the invitation. Please try again.' }, inviteError.code === '42501' ? 403 : 400);
     }
 
     const link = `${siteUrl}/invitation#token=${token}`;

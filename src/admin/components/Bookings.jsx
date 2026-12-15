@@ -161,7 +161,7 @@ export const BookingDrawer = ({ bookingId, onClose, onChanged, inline = false })
                 ['Amount', b.source === 'complimentary' ? 'Complimentary (₹0)' : fmt.money(b.amount)],
                 ['Razorpay order', b.razorpay_order_id],
                 ['Razorpay payment', b.razorpay_payment_id],
-                ['Signature', b.razorpay_signature_verified ? <Badge tone="good">Verified</Badge> : <Badge tone="muted">Not verified</Badge>],
+                ['Signature', b.razorpay_signature_verified ? <Badge key="sig" tone="good">Verified</Badge> : <Badge key="sig" tone="muted">Not verified</Badge>],
                 b.payment_status && ['Payment status', `${PAYMENT_STATUS[b.payment_status] || b.payment_status}${b.payment_updated_at ? ` · ${fmt.dateTime(b.payment_updated_at)}` : ''}`],
                 b.refunded_amount > 0 && ['Refunded amount', fmt.money(b.refunded_amount)],
                 b.expired_at && ['Expired', `${fmt.dateTime(b.expired_at)} — checkout not completed in time`],
