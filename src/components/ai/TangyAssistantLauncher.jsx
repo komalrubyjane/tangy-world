@@ -1,5 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
-import { TangyAssistant } from './TangyAssistant';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+
+// The chat panel (and its answer library) loads on first open, not with every
+// page (audit M-08).
+const TangyAssistant = lazy(() => import('./TangyAssistant').then((m) => ({ default: m.TangyAssistant })));
 
 /**
  * Floating "Tangy Assistant" launcher — a small fixed button that opens a
@@ -52,7 +55,9 @@ export const TangyAssistantLauncher = () => {
 
       {open && (
         <div ref={panelRef} className="assistant-panel" data-lenis-prevent>
-          <TangyAssistant variant="floating" onClose={() => setOpen(false)} />
+          <Suspense fallback={<p className="p-6 font-mono text-[11px] uppercase tracking-[0.16em] text-[#E7D5A4]/70">Opening the assistant…</p>}>
+            <TangyAssistant variant="floating" onClose={() => setOpen(false)} />
+          </Suspense>
         </div>
       )}
     </>

@@ -39,10 +39,10 @@ Related: [Performance and scalability](12-performance-and-scalability.md) · [Fu
 |---|---|---|---|
 | CRITICAL | 0 | 0 | 0 |
 | HIGH | 2 | 1 (H-01) | 3 |
-| MEDIUM | 12 | 3 (M-01, M-14, M-15) | 15 |
+| MEDIUM | 10 | 5 (M-01, M-08, M-09, M-14, M-15) | 15 |
 | LOW | 15 | 6 (L-04, L-05, L-09 partly, L-15, L-16, L-17) | 21 |
 | INFORMATIONAL | 7 | 0 | 7 |
-| **Total** | **36** | **10** | **46** |
+| **Total** | **34** | **12** | **46** |
 
 | Category | Findings |
 |---|---|
@@ -73,8 +73,8 @@ Related: [Performance and scalability](12-performance-and-scalability.md) · [Fu
 | M-05 | MEDIUM | reliability | Razorpay webhook event names and payload shape have not been checked against live payloads | `supabase/functions/razorpay-webhook/index.ts:25-33` |
 | M-06 | MEDIUM | security | Edge Functions import floating `supabase-js@2` from esm.sh, with no import map or lockfile | `supabase/functions/razorpay-create-order/index.ts:11` (8 esm.sh imports) |
 | M-07 | MEDIUM | testing | No CI: lint, SQL, Node and e2e suites never gate a merge or deploy | no `.github/`, `amplify.yml:16-17`, `package.json` scripts |
-| M-08 | MEDIUM | scalability | Entry chunk is 638 kB (190 kB gzip), and admin/portal modules are preloaded on the public landing page | `dist/index.html` (19 modulepreloads), `src/App.jsx:168-177`, `vite.config.js:150` |
-| M-09 | MEDIUM | testing | Three DB suites fail between 18:30 and 24:00 UTC (UTC `current_date` vs the Asia/Kolkata cutoff) | `supabase/tests/admin_system.test.sql:95`, `0038_no_booking_after_event_date.sql:37` |
+| M-08 | MEDIUM · **FIXED** (entry 638→403 kB, 190→117 kB gzip; no admin/portal preloads) | scalability | Entry chunk is 638 kB (190 kB gzip), and admin/portal modules are preloaded on the public landing page | `dist/index.html` (19 modulepreloads), `src/App.jsx:168-177`, `vite.config.js:150` |
+| M-09 | MEDIUM · **FIXED** (suites pin Asia/Kolkata) | testing | Three DB suites fail between 18:30 and 24:00 UTC (UTC `current_date` vs the Asia/Kolkata cutoff) | `supabase/tests/admin_system.test.sql:95`, `0038_no_booking_after_event_date.sql:37` |
 | M-10 | MEDIUM | technical debt | Mock and demo content is served on production paths (archive, assistant transcript, demo routes) | `src/pages/ArchivePage.jsx:6`, `src/services/aiSupportService.js`, `src/App.jsx:440-446` |
 | M-11 | MEDIUM | security | Dual permission layer: 38 policies use `is_admin()`/`is_staff_or_admin()`, so revoking a permission does not revoke table access | `0002_*.sql:30-94`, `0017_admin_system.sql:75` |
 | M-12 | MEDIUM | reliability | No `supabase/config.toml`, so `verify_jwt` depends on remembering CLI flags at deploy time | missing `supabase/config.toml`, `docs/OPERATIONS.md:114-117` |

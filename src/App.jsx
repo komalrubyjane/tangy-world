@@ -10,7 +10,11 @@ import { AudioProvider } from './audio/AudioContext';
 import { UserAuthProvider, useUserAuth } from './context/UserAuthContext';
 import { TEAM_REVIEW_MODE } from './config/teamReview';
 import { DemoAdminProvider } from './context/DemoAdminContext';
-import { DevPortalStrip } from './admin/dev/DevRoleSelector';
+// Local developer role switcher: only in `vite` dev, so production builds
+// never include it (or the admin permission code it pulls in) — audit M-08.
+const DevPortalStrip = (import.meta.env.DEV && __TANGY_DEV_TOOLS__)
+  ? lazy(() => import('./admin/dev/DevRoleSelector').then((m) => ({ default: m.DevPortalStrip })))
+  : () => null;
 import { CustomCursor } from './components/ui/CustomCursor';
 import { Navbar } from './components/layout/Navbar';
 import { Menu } from './components/sections/Menu';
@@ -111,7 +115,8 @@ const ArtistApplicationStatusPage = lazy(() => import('./artist/portal/pages/App
 // (UserAuthContext) + RLS, gated by ProtectedRoute (not the removed mock
 // account system).
 import { ProtectedRoute } from './components/auth/ProtectedRoute';
-import { DashboardRedirect } from './components/auth/DashboardRedirect';
+// Only /dashboard needs it, and it carries the whole patron dashboard (M-08).
+const DashboardRedirect = lazy(() => import('./components/auth/DashboardRedirect').then((m) => ({ default: m.DashboardRedirect })));
 const JoinPage = lazy(() => import('./pages/join/JoinPage').then((m) => ({ default: m.JoinPage })));
 const JoinLoginPage = lazy(() => import('./pages/join/JoinLoginPage').then((m) => ({ default: m.JoinLoginPage })));
 const VendorDashboard = lazy(() => import('./pages/dashboards/VendorDashboard').then((m) => ({ default: m.VendorDashboard })));
@@ -346,7 +351,7 @@ function GlobalOverlays() {
   const portal = PORTAL_PAGES.includes(pathname) || PORTAL_PREFIXES.some((p) => pathname === p || pathname.startsWith(`${p}/`));
   const booking = isSessionBookingPage(pathname);
   const { announcement, show, dismiss } = useAnnouncementTrigger({ suppressed: operational || portal || workspace || booking });
-  const devStrip = (import.meta.env.DEV && __TANGY_DEV_TOOLS__) ? <DevPortalStrip /> : null;
+  const devStrip = (import.meta.env.DEV && __TANGY_DEV_TOOLS__) ? <Suspense fallback={null}><DevPortalStrip /></Suspense> : null;
   if (operational) return <GlobalDock />;
   // The artist workspace keeps the local dev strip, but no assistant or pop-ups.
   if (workspace) return <>{devStrip}</>;

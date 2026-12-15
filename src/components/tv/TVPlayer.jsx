@@ -1,5 +1,4 @@
 import { useRef } from 'react';
-import { motion } from 'framer-motion';
 import { useTVPlayer } from './useTVPlayer.js';
 import TVHeader from './TVHeader.jsx';
 import TVScreen from './TVScreen.jsx';
@@ -40,13 +39,13 @@ export default function TVPlayer() {
         }}
       />
 
-      <motion.div
+      <div
         ref={wrapRef}
         className="tangy-tv-wrapper"
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.35, ease: 'easeOut' }}
         style={{
+          // Same fade/rise as before, in CSS: keeps the animation library off
+          // the home page (audit M-08). Reduced motion is handled globally.
+          animation: 'tvIn 0.35s ease-out both',
           position: 'relative',
           zIndex: 1,
           display: 'flex',
@@ -115,7 +114,7 @@ export default function TVPlayer() {
           togglePower={tv.togglePower}
           requestFullscreen={tv.requestFullscreen}
         />
-      </motion.div>
+      </div>
     </>
   );
 }

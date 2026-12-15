@@ -11,6 +11,10 @@
 \set ON_ERROR_STOP 1
 \set QUIET 1
 begin;
+-- Dates here mean "today in Hyderabad": the app closes a session's booking by
+-- its Asia/Kolkata date (0038). Without this, current_date is the UTC date,
+-- which is still yesterday between 18:30 and 24:00 UTC (audit M-09).
+set local timezone = 'Asia/Kolkata';
 
 -- Start from an empty transactional state so counts are deterministic even on
 -- a local stack holding other test data. DELETE (not TRUNCATE ... CASCADE)

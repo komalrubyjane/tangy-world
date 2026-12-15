@@ -196,7 +196,7 @@ Then deploy the Edge Functions and secrets in [section 7](#7-notification-emails
 
 None of them changes an existing value except 0047, which fills `slug` for existing sponsor and venue rows (bumping their `updated_at`). Every new public surface starts OFF: no media is public until an artist switches it on, and no partner page exists until the partner opts in. The old frontend keeps working on the new schema, so apply these before deploying the code that uses them. Rollbacks run in reverse (`0049` → `0048` → `0047` → `0046`, `rollbacks/*.down.sql`); 0046, 0047 and 0049's rollbacks delete the data those migrations introduced (each file says what).
 
-Rehearsed 2026-12-10 on PostgreSQL 16 from 0045: preflight → apply → post-check for each, full rollback, re-apply, then all 35 test suites. Note: three suites (admin_system, named_group_checkin, operations_platform) create an event dated `current_date`, which counts as past between 18:30 and 24:00 UTC (already the next day in Asia/Kolkata); run the tests with `PGTZ=Asia/Kolkata` to avoid that window.
+Rehearsed 2026-12-10 on PostgreSQL 16 from 0045: preflight → apply → post-check for each, full rollback, re-apply, then all 35 test suites. Note: three suites (admin_system, named_group_checkin, operations_platform) create an event dated `current_date`, which counted as past between 18:30 and 24:00 UTC (already the next day in Asia/Kolkata). Since 2026-12-15 those suites set `timezone = 'Asia/Kolkata'` themselves (audit M-09), so `PGTZ` is no longer needed.
 
 ### 0050 (double charge on a superseded checkout, audit finding H-01)
 
