@@ -486,3 +486,64 @@ export function ProgrammesManager(routeProps) {
     />
   );
 }
+
+// Archive milestones and artefacts (0053) — /archive, /archive/museum-timeline,
+// /archive/past-memories and the home page's archive spread. Everything the
+// site used to hard-code was imported as drafts to review.
+const ARCHIVE_FIELDS_SELECT = 'id, slug, kind, title, year, category, headline, details, image_url, sort_order, status, published_at, updated_at';
+const ARCHIVE_KINDS = [['milestone', 'Timeline milestone'], ['artefact', 'Archive artefact']];
+
+export function ArchiveManager(routeProps) {
+  const fieldsUi = (f, set, errors) => (
+    <>
+      <div className="grid grid-cols-2 gap-3">
+        <Field label="Kind *">
+          <Select value={f.kind} onChange={(e) => set({ kind: e.target.value })}>
+            {ARCHIVE_KINDS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+          </Select>
+        </Field>
+        <Field label="Year *" error={errors.year}><Input inputMode="numeric" value={f.year} onChange={(e) => set({ year: e.target.value })} /></Field>
+      </div>
+      {f.kind === 'artefact' && (
+        <div className="grid grid-cols-2 gap-3">
+          <Field label="Category" hint="Poster, ticket stub, press clipping…"><Input value={f.category} onChange={(e) => set({ category: e.target.value })} maxLength={60} /></Field>
+          <Field label="Headline"><Input value={f.headline} onChange={(e) => set({ headline: e.target.value })} maxLength={160} /></Field>
+        </div>
+      )}
+      <Field label="Details" hint="Only what's true — this is shown as the Tangy story." error={errors.details}>
+        <Textarea rows={4} value={f.details} onChange={(e) => set({ details: e.target.value })} maxLength={2000} />
+      </Field>
+      {f.kind === 'artefact' && (
+        <MediaField label="Image" area="sessions" accept="image/*" value={f.image_url} onChange={(v) => set({ image_url: v })} error={errors.image_url} canUpload={false}
+          hint="An https:// link or a /media/ path." />
+      )}
+      <Field label="Order" hint="Within the same year, lower first"><Input type="number" value={f.sort_order} onChange={(e) => set({ sort_order: e.target.value })} /></Field>
+    </>
+  );
+  return (
+    <CollectionManager
+      {...routeProps}
+      area="sessions" table="archive_entries" fields={ARCHIVE_FIELDS_SELECT} noun="Entry"
+      previewPath={(f) => (f.kind === 'milestone' ? '/archive/museum-timeline' : '/archive/past-memories')}
+      columns={[
+        { key: 'kind', header: 'Kind', render: (r) => (r.kind === 'milestone' ? 'Milestone' : 'Artefact') },
+        { key: 'year', header: 'Year', render: (r) => r.year },
+      ]}
+      blank={() => ({ ...common(null), kind: 'milestone', year: String(new Date().getFullYear()), category: '', headline: '', details: '', image_url: '', sort_order: 0, __fields: fieldsUi })}
+      fromRow={(r) => ({ ...common(r), kind: r.kind, year: String(r.year ?? ''), category: r.category || '', headline: r.headline || '', details: r.details || '',
+        image_url: r.image_url || '', sort_order: r.sort_order ?? 0, __fields: fieldsUi })}
+      toRow={(f) => ({ ...commonRow(f), kind: f.kind, year: Number(f.year), details: f.details.trim(), sort_order: Number(f.sort_order) || 0,
+        category: f.kind === 'artefact' ? (f.category.trim() || null) : null,
+        headline: f.kind === 'artefact' ? (f.headline.trim() || null) : null,
+        image_url: f.kind === 'artefact' ? (f.image_url.trim() || null) : null })}
+      validate={(f) => {
+        const e = {};
+        const y = Number(f.year);
+        if (!Number.isInteger(y) || y < 1900 || y > 2100) e.year = 'A year between 1900 and 2100.';
+        if (!f.details.trim()) e.details = 'Add a short description.';
+        if (f.kind === 'artefact' && f.image_url.trim() && !URL_RE.test(f.image_url.trim())) e.image_url = 'Use an https:// link or /media/ path.';
+        return e;
+      }}
+    />
+  );
+}

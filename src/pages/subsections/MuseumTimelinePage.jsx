@@ -1,11 +1,13 @@
 import { Navbar } from '../../components/layout/Navbar';
 import { Footer } from '../../components/layout/Footer';
-import { museumTimeline } from '../../data/mock/archive';
+import { useArchiveEntries } from '../../hooks/useContent';
 import { PageCrumbs, SectionNav } from '../../components/layout/SectionNav';
 import { usePageMeta } from '../../hooks/usePageMeta';
 
 export const MuseumTimelinePage = () => {
   usePageMeta({ title: 'Museum Timeline', description: 'The Tangy Sessions story as a museum timeline.' });
+  // From the CMS (0053): Admin → Content → Archive.
+  const museumTimeline = useArchiveEntries('milestone');
   return (
     <div className="min-h-screen bg-[#181614] text-[#E7D5A4] font-mono selection:bg-[#C89D35] selection:text-[#11100C] overflow-x-hidden printNoise">
       <Navbar />
@@ -26,18 +28,19 @@ export const MuseumTimelinePage = () => {
       </section>
 
       <section className="py-12 sm:py-20 max-w-5xl mx-auto px-4 sm:px-6">
-        <div className="relative border-l-2 border-[#C99A2E]/40 ml-3 sm:ml-6 pl-6 sm:pl-10 flex flex-col gap-8 sm:gap-12">
-          {museumTimeline.map((m, i) => (
-            <div key={i} className="relative">
+        {museumTimeline.length === 0 && <p className="font-mono text-xs text-[#E7D5A4]/70 uppercase tracking-widest text-center border border-dashed border-[#C99A2E]/40 py-10 px-4">The timeline is being written — check back soon.</p>}
+        {museumTimeline.length > 0 && <div className="relative border-l-2 border-[#C99A2E]/40 ml-3 sm:ml-6 pl-6 sm:pl-10 flex flex-col gap-8 sm:gap-12">
+          {museumTimeline.map((m) => (
+            <div key={m.id} className="relative">
               <div className="absolute -left-[31px] sm:-left-[47px] top-1 w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-[#C89D35] border-2 border-[#11100C]" />
               <div className="bg-[#EFE2C0] paperTexture text-[#11100C] p-4 sm:p-6 border-2 border-[#11100C] shadow-[4px_4px_0px_#11100C] sm:shadow-[4px_4px_0px_#11100C]">
                 <span className="font-mono text-xs font-bold text-[#B94717] block mb-1">{m.year}</span>
                 <h3 className="display text-xl sm:text-3xl text-[#11100C] mb-2">{m.title}</h3>
-                <p className="font-mono text-[10px] sm:text-xs text-[#11100C]/80 leading-relaxed">{m.description}</p>
+                <p className="font-mono text-[10px] sm:text-xs text-[#11100C]/80 leading-relaxed">{m.details}</p>
               </div>
             </div>
           ))}
-        </div>
+        </div>}
       </section>
 
       <section className="py-12 sm:py-16 bg-[#211915] printNoise border-t-8 border-[#11100C] px-4 sm:px-6 text-center">

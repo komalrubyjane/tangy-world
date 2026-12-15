@@ -3,24 +3,20 @@ import { Navbar } from '../components/layout/Navbar';
 import { Footer } from '../components/layout/Footer';
 import { SectionNav } from '../components/layout/SectionNav';
 import { ArchiveIndex } from '../components/archive/ArchiveIndex';
-import { archiveItems } from '../data/mockData';
-import { useGalleryPhotos } from '../hooks/useContent';
+import { useArchiveEntries, useGalleryPhotos } from '../hooks/useContent';
 import { RetroGrain, LotusStamp } from '../components/ui/RetroAssets';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { routeMeta } from '../config/seoRoutes';
 import { LAUNCH_MODE } from '../config/launch';
 
 
-const MUSEUM_MILESTONES = [
-  { year: '2016', event: 'FIRST STEPWELL SESSION', details: 'Bansilalpet Stepwell cleared of debris; 45 guests gather for acoustic raga.' },
-  { year: '2019', event: 'THE TARAMATI EXPANSION', title: 'Open-Air Heritage', details: '12 arches pavilion activated for 250 acoustics enthusiasts.' },
-  { year: '2022', event: 'ANALOG TAPE INITIATIVE', details: '1/4-inch tape recording studio setup inside Old City Haveli.' },
-  { year: '2025', event: '30+ SESSIONS ARCHIVED', details: 'Full heritage soundscape collection published in physical & digital archives.' }
-];
 
 export const ArchivePage = () => {
   usePageMeta(routeMeta('/archive', { launchMode: LAUNCH_MODE }));
   const gallery = useGalleryPhotos();
+  // Milestones and artefacts come from the CMS (0053); sections hide until published.
+  const milestones = useArchiveEntries('milestone');
+  const artefacts = useArchiveEntries('artefact');
   const [search, setSearch] = useState('');
   const [lightboxSrc, setLightboxSrc] = useState(null);
 
@@ -90,7 +86,7 @@ export const ArchivePage = () => {
       {/* 35MM CONTACT SHEETS GRID */}
       <section id="contact-sheets" className="py-10 sm:py-16 max-w-7xl mx-auto px-4 sm:px-6">
         <div className="font-mono text-[10px] text-[#C99A2E] font-bold uppercase tracking-[0.3em] mb-6 border-b border-[#C99A2E]/30 pb-2">
-          EASTMAN KODAK 5247 // 35MM CONTACT SHEET PRINTS — {filteredGallery.length} FRAMES
+          CONTACT SHEET PRINTS — {filteredGallery.length} FRAMES
         </div>
 
         {filteredGallery.length === 0 && (
@@ -125,6 +121,7 @@ export const ArchivePage = () => {
       </section>
 
       {/* MUSEUM TIMELINE SECTION */}
+      {milestones.length > 0 && (
       <section id="museum-timeline" className="py-12 sm:py-16 max-w-6xl mx-auto px-4 sm:px-6 bg-[#211915] printNoise border-t-4 border-[#C99A2E]/40 my-8">
         <div className="text-center mb-8">
           <span className="font-mono text-[10px] text-[#C99A2E] font-bold uppercase tracking-[0.3em] block mb-2">
@@ -134,30 +131,32 @@ export const ArchivePage = () => {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {MUSEUM_MILESTONES.map((m, i) => (
-            <div key={i} className="relative bg-[#EFE2C0] paperTexture text-[#11100C] p-4 sm:p-5 border-2 border-[#11100C] shadow-[4px_4px_0px_#11100C] overflow-hidden">
+          {milestones.map((m, i) => (
+            <div key={m.id} className="relative bg-[#EFE2C0] paperTexture text-[#11100C] p-4 sm:p-5 border-2 border-[#11100C] shadow-[4px_4px_0px_#11100C] overflow-hidden">
               <RetroGrain index={i % 2} opacity={0.1} blend="overlay" />
               <span className="relative font-mono text-xs font-bold text-[#B94717] block mb-1">{m.year}</span>
-              <h3 className="relative display text-lg text-[#11100C] mb-2">{m.event}</h3>
+              <h3 className="relative display text-lg text-[#11100C] mb-2">{m.title}</h3>
               <p className="relative font-mono text-[10px] text-[#11100C]/80 leading-relaxed">{m.details}</p>
             </div>
           ))}
         </div>
       </section>
+      )}
 
       {/* PAST MEMORIES / ARCHIVE OBJECTS */}
+      {artefacts.length > 0 && (
       <section id="past-memories" className="py-10 sm:py-16 max-w-6xl mx-auto px-4 sm:px-6">
         <div className="font-mono text-[10px] text-[#C99A2E] font-bold uppercase tracking-[0.3em] mb-6 border-b border-[#C99A2E]/30 pb-2">
           PAST MEMORIES // PHYSICAL ARTEFACTS & FIELD DOCUMENTS
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-8">
-          {archiveItems.map((item, i) => (
+          {artefacts.map((item, i) => (
             <div key={item.id} className="relative bg-[#EFE2C0] paperTexture text-[#11100C] border-2 border-[#11100C] p-4 sm:p-6 shadow-[4px_4px_0px_#11100C] sm:shadow-[4px_4px_0px_#11100C] flex gap-4 items-start overflow-hidden">
               <RetroGrain index={i % 2} opacity={0.1} blend="overlay" />
               
               <div className="relative w-20 sm:w-28 flex-shrink-0 border-2 border-[#11100C] overflow-hidden">
-                <img src={item.image} alt={item.title} className="w-full aspect-[3/4] object-cover filter grayscale sepia-[0.4]" />
+                {item.image && <img src={item.image} alt={item.title} className="w-full aspect-[3/4] object-cover filter grayscale sepia-[0.4]" />}
                 <LotusStamp index={i} bg="transparent" border="#C99A24" className="absolute -bottom-2 -right-2 w-7 h-7 shadow-md -rotate-6" />
               </div>
               <div className="relative flex-1 min-w-0">
@@ -172,6 +171,7 @@ export const ArchivePage = () => {
           ))}
         </div>
       </section>
+      )}
 
       <Footer />
     </div>

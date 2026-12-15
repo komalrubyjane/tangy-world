@@ -8,6 +8,7 @@ const offline = { data: null, error: new Error('Supabase is not configured.') };
 export const TV_FIELDS = 'id, slug, title, description, video_url, thumbnail_url, duration_seconds, category, event_id, in_player, featured, sort_order, status, published_at, updated_at';
 export const DIARY_FIELDS = 'id, slug, title, excerpt, body, cover_url, location, author_name, tags, event_id, seo_description, status, published_at, updated_at';
 export const ALBUM_FIELDS = 'id, slug, title, description, cover_url, event_id, taken_on, sort_order, status, published_at, updated_at';
+export const ARCHIVE_FIELDS = 'id, slug, kind, title, year, category, headline, details, image_url, sort_order, status, published_at, updated_at';
 
 export const content = {
   // Tangy TV --------------------------------------------------------------
@@ -33,6 +34,15 @@ export const content = {
   getDiary: (slug) => (isSupabaseConfigured
     ? supabase.from('diary_posts').select(DIARY_FIELDS).eq('slug', slug).eq('status', 'published').maybeSingle()
     : Promise.resolve(offline)),
+
+  // Archive milestones and artefacts (0053) — oldest first.
+  listArchive: async (kind, { publicOnly = true } = {}) => {
+    if (!isSupabaseConfigured) return offline;
+    let q = supabase.from('archive_entries').select(ARCHIVE_FIELDS).eq('kind', kind).order('year').order('sort_order');
+    if (publicOnly) q = q.eq('status', 'published').lte('published_at', new Date().toISOString());
+    const { data, error } = await q;
+    return { data: data ? await withResolvedMedia(data, ['image_url']) : data, error };
+  },
 
   // Gallery ------------------------------------------------------------------
   listAlbums: ({ publicOnly = true } = {}) => {

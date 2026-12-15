@@ -35,6 +35,43 @@ export function useGalleryPhotos(limit = 60) {
   return photos;
 }
 
+// Published archive entries (0053): kind 'milestone' or 'artefact', in the
+// { id, year, title, category, headline, details, image } shape the archive
+// pages use. Empty until the team publishes entries in Admin → Content →
+// Archive — the pages hide those sections meanwhile.
+export function useArchiveEntries(kind) {
+  const [entries, setEntries] = useState([]);
+  useEffect(() => {
+    let cancelled = false;
+    import('../lib/contentService').then(({ content }) => content.listArchive(kind)).then(({ data }) => {
+      if (!cancelled) setEntries((data || []).map((e) => ({ id: e.id, year: e.year, title: e.title, category: e.category, headline: e.headline, details: e.details, image: e.image_url })));
+    });
+    return () => { cancelled = true; };
+  }, [kind]);
+  return entries;
+}
+
+// Contact sheets: published gallery photos grouped by album, one "roll" per
+// album, in the order the gallery lists them.
+export function useContactSheets(limit = 60) {
+  const [sheets, setSheets] = useState([]);
+  useEffect(() => {
+    let cancelled = false;
+    import('../lib/contentService').then(({ content }) => content.recentPhotos(limit)).then(({ data }) => {
+      if (cancelled) return;
+      const byAlbum = new Map();
+      for (const p of data || []) {
+        const key = p.gallery_albums?.slug || 'photos';
+        if (!byAlbum.has(key)) byAlbum.set(key, { id: key, roll: (p.gallery_albums?.title || 'Photos').toUpperCase(), frames: [] });
+        byAlbum.get(key).frames.push(p.image_url);
+      }
+      setSheets([...byAlbum.values()]);
+    });
+    return () => { cancelled = true; };
+  }, [limit]);
+  return sheets;
+}
+
 // One media URL (stored reference, site path or https link) → loadable src.
 export function useMediaSrc(url) {
   const [src, setSrc] = useState(() => (url && !url.startsWith('/storage/content-media/') ? url : null));

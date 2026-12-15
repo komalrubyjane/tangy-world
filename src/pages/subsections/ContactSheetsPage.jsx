@@ -1,11 +1,13 @@
 import { Navbar } from '../../components/layout/Navbar';
 import { Footer } from '../../components/layout/Footer';
-import { contactSheets } from '../../data/mock/archive';
+import { useContactSheets } from '../../hooks/useContent';
 import { PageCrumbs, SectionNav } from '../../components/layout/SectionNav';
 import { usePageMeta } from '../../hooks/usePageMeta';
 
 export const ContactSheetsPage = () => {
   usePageMeta({ title: '35mm Contact Sheets', description: 'Film contact sheets from the Tangy archive.' });
+  // Published gallery albums, one roll each (Admin → Content → Gallery).
+  const contactSheets = useContactSheets();
   return (
     <div className="min-h-screen bg-[#181614] text-[#E7D5A4] font-mono selection:bg-[#C89D35] selection:text-[#11100C] overflow-x-hidden printNoise">
       <Navbar />
@@ -26,11 +28,14 @@ export const ContactSheetsPage = () => {
       </section>
 
       <section className="py-12 sm:py-20 max-w-5xl mx-auto px-4 sm:px-6 flex flex-col gap-8 sm:gap-12">
+        {contactSheets.length === 0 && (
+          <p className="font-mono text-xs text-[#E7D5A4]/70 uppercase tracking-widest text-center border border-dashed border-[#C99A2E]/40 py-10 px-4">Contact sheets appear here as session photos are published.</p>
+        )}
         {contactSheets.map((sheet) => (
           <div key={sheet.id} className="bg-[#181614] border-2 border-[#C99A2E]/40 p-3 sm:p-5">
             <div className="font-mono text-[10px] text-[#C99A2E] font-bold uppercase tracking-[0.3em] mb-3 flex justify-between items-center flex-wrap gap-1">
               <span>{sheet.roll}</span>
-              <span className="text-[#E7D5A4]/60">35MM // KODAK 5247</span>
+              <span className="text-[#E7D5A4]/60">{sheet.frames.length} FRAMES</span>
             </div>
             <div className="grid grid-cols-3 gap-1 sm:gap-2 bg-black p-1.5 sm:p-2 border border-[#E7D5A4]/10">
               {sheet.frames.map((frame, i) => (

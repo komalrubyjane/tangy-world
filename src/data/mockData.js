@@ -209,45 +209,6 @@ export const soundArchive = [
   { id: "sa-5", title: "Midnight Night Crickets", duration: "05:00", category: "Nature Acoustic", freq: "528 Hz", note: "Late night atmosphere at Taramati Baradari post midnight." }
 ];
 
-export const archiveItems = [
-  {
-    id: "arch-1",
-    title: "VINTAGE CONCERT POSTER — VOL. 01",
-    category: "POSTER",
-    year: "2016",
-    image: "/media/gallery/tangy1.jpg",
-    headline: "HAND-SCREENPRINTED IN HYDERABAD",
-    details: "Limited 100-copy screenprinted poster on 300gsm recycled cream paper. Printed at Old City print press using oil inks."
-  },
-  {
-    id: "arch-2",
-    title: "ADMIT ONE TICKET STUB #09100",
-    category: "TICKET STUB",
-    year: "2018",
-    image: "/media/gallery/tangy3.jpg",
-    headline: "ARCHIVE ENTRY NO. 09100",
-    details: "Original perforated ticket stub stamped with vintage ink seal. Used during the first midnight stepwell gathering."
-  },
-  {
-    id: "arch-3",
-    title: "NIZAM ERA NEWSPAPER PRESS FEATURE",
-    category: "PRESS CLIPPING",
-    year: "2020",
-    image: "/media/gallery/tangy5.jpg",
-    headline: "THE DECCAN CHRONICLE EXCLUSIVE",
-    details: "\"How Tangy Sessions revived forgotten heritage stepwells through secret live acoustic concerts.\""
-  },
-  {
-    id: "arch-4",
-    title: "HANDWRITTEN ARTIST LINER NOTES",
-    category: "HANDWRITTEN NOTE",
-    year: "2023",
-    image: "/media/gallery/tangy8.jpg",
-    headline: "FIELD NOTEBOOK FILE #04",
-    details: "Original notebook page written by Arjuna outlining the acoustic echo tuning for Bansilalpet Stepwell."
-  }
-];
-
 export const todaysProgramme = [
   { time: "06:00 PM", status: "COMPLETE", title: "GATE OPEN & ENTRY", desc: "Welcome chais served at stepwell entrance." },
   { time: "06:30 PM", status: "COMPLETE", title: "LIVE SCREEN-PRINTING", desc: "Commemorative poster printing workshop." },

@@ -1,10 +1,13 @@
 import { useState } from 'react';
-import { archiveItems } from '../../data/mockData';
+import { useArchiveEntries } from '../../hooks/useContent';
 import { useAudio } from '../../audio/AudioContext';
 
 export const ArchiveSpreadModal = ({ isOpen, onClose }) => {
   const { playSFX } = useAudio();
-  const [selectedItem, setSelectedItem] = useState(archiveItems[0]);
+  // Published artefacts from the CMS (0053).
+  const archiveItems = useArchiveEntries('artefact');
+  const [selectedId, setSelectedId] = useState(null);
+  const selectedItem = archiveItems.find((a) => a.id === selectedId) || archiveItems[0];
 
   if (!isOpen) return null;
 
@@ -20,7 +23,7 @@ export const ArchiveSpreadModal = ({ isOpen, onClose }) => {
         <div className="flex justify-between items-center border-b-2 border-[#191410] pb-3">
           <div className="flex items-center gap-2">
             <span className="font-mono text-xs font-bold text-[#c2272a] tracking-[0.3em]">📚 TANGY ARCHIVE // MAGAZINE SPREAD</span>
-            <span className="font-mono text-[10px] text-[#241a12]/70">LIBRARY FILE NO. {selectedItem.year}</span>
+            {selectedItem && <span className="font-mono text-[10px] text-[#241a12]/70">LIBRARY FILE NO. {selectedItem.year}</span>}
           </div>
           <button 
             onClick={onClose}
@@ -30,16 +33,22 @@ export const ArchiveSpreadModal = ({ isOpen, onClose }) => {
           </button>
         </div>
 
+        {!selectedItem && (
+          <p className="font-mono text-xs text-[#241a12]/80 uppercase tracking-widest text-center border border-dashed border-[#191410]/40 py-10 px-4">
+            The archive is being catalogued — check back soon.
+          </p>
+        )}
+
         {/* MAGAZINE SPREAD READER GRID */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+        {selectedItem && <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
           
           {/* LEFT PAGE: HIGH RES IMAGE / ARTIFACT */}
           <div className="bg-[#191410] p-3 border-2 border-[#191410] shadow-md rotate-[-1deg] relative">
-            <img 
-              src={selectedItem.image} 
-              alt={selectedItem.title} 
-              className="w-full aspect-[4/3] object-cover filter contrast-110" 
-            />
+            {selectedItem.image && <img
+              src={selectedItem.image}
+              alt={selectedItem.title}
+              className="w-full aspect-[4/3] object-cover filter contrast-110"
+            />}
             <div className="mt-2 font-mono text-[10px] text-[#ecdcaf] flex justify-between uppercase">
               <span>{selectedItem.category}</span>
               <span>YEAR {selectedItem.year}</span>
@@ -67,7 +76,7 @@ export const ArchiveSpreadModal = ({ isOpen, onClose }) => {
               {archiveItems.map((item) => (
                 <button
                   key={item.id}
-                  onClick={() => { playSFX('ticketClick'); setSelectedItem(item); }}
+                  onClick={() => { playSFX('ticketClick'); setSelectedId(item.id); }}
                   className={`px-2.5 py-1.5 font-mono text-[10px] font-bold tracking-wider uppercase border text-nowrap transition-all ${selectedItem.id === item.id ? 'bg-[#191410] text-[#ecdcaf] border-[#191410]' : 'bg-[#e9decb] text-[#191410] border-[#191410]/30 hover:border-[#191410]'}`}
                 >
                   {item.category} ({item.year})
@@ -76,7 +85,7 @@ export const ArchiveSpreadModal = ({ isOpen, onClose }) => {
             </div>
           </div>
 
-        </div>
+        </div>}
 
       </div>
     </div>

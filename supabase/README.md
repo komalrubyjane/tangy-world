@@ -212,6 +212,12 @@ Rehearsed 2026-12-10 on PostgreSQL 16 from 0045: preflight → apply → post-ch
 
 What it does: every new `application_notifications` row queues one `email_outbox` row (`application.decision_email:<row id>`), unless the matching setting is off; rejections now get a row too (from `notify_on_application_decision`); `claim_application_email` lets only one sender (console or drain) send each email; new status `sending` and new setting `notifications.send_rejection_emails` (on by default — the email includes the reason the admin types). Only the applicant's account email is used. No existing row is changed. Rollback: `rollbacks/0052_application_decision_emails.down.sql` (restores 0018's trigger function, removes the 0052 functions/trigger/setting, skips queued decision emails; keeps data). Tests: `tests/application_decision_emails.test.sql`, `scripts/test-application-email.mjs`. Rehearsed 2026-12-15 from 0051: preflight → apply → post-check → rollback → re-apply, then all 38 suites.
 
+### 0053 (archive milestones and artefacts in the CMS, audit finding M-10)
+
+**Production status (2026-12-15):** not yet applied. Independent of 0050–0052, but apply in order after them. Apply by hand in the SQL editor: `preflight/0053_archive_entries_preflight.sql` (must end `SAFE TO APPLY 0053`) → `migrations/0053_archive_entries.sql` → `preflight/0053_archive_entries_postcheck.sql` (must end `APPLIED CORRECTLY`). Deploy the frontend after applying — before that, the new archive pages find no table and simply show their "being written" notes.
+
+What it does: new table `archive_entries` (kind `milestone` or `artefact`; same draft/published/archived model, publish guard, audit and RLS as `programmes`, edited with the sessions content permission). The 13 entries the site used to hard-code are imported as **drafts** — review them in Admin → Content → Archive (two of the 2016 stories contradict each other; the press clipping is marked as placeholder) and publish only what is true. Rollback: `rollbacks/0053_archive_entries.down.sql` drops the table, and stops without changes once anything has been published or edited. Test: `tests/archive_entries.test.sql`. Rehearsed 2026-12-15 from 0052: preflight → apply → post-check → rollback → re-apply, rollback refused once an entry was published, then all 39 suites.
+
 ### 0019–0033 in detail
 
 **0020 — platform finalization**
