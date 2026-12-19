@@ -244,7 +244,7 @@ export const BookingPage = () => {
 
       <Navbar onOpenProgramme={() => navigate('/')} />
 
-      <main className="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
+      <main className="relative z-10 w-full max-w-6xl mx-auto px-[var(--gutter)] sm:px-6 lg:px-8 pt-8">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-8">
           <button
             onClick={() => { playSFX('ticketClick'); navigate('/sessions'); }}

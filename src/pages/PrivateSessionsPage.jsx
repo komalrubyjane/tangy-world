@@ -32,7 +32,7 @@ export const PrivateSessionsPage = () => {
     >
       <Navbar onOpenProgramme={() => navigate('/')} />
 
-      <main className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+      <main className="w-full max-w-7xl mx-auto px-[var(--gutter)] sm:px-6 lg:px-8 pt-6">
         
         {/* HERO BANNER */}
         <div id="gatherings" className="w-full bg-[#181614] border-2 border-[#ecdcaf] p-6 sm:p-8 shadow-[4px_4px_0px_#191410] mb-10 text-left flex flex-col md:flex-row justify-between items-start md:items-center gap-4">

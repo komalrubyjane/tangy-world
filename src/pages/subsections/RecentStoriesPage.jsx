@@ -18,7 +18,7 @@ export const RecentStoriesPage = () => {
     <div className="min-h-screen bg-[#211915] text-[#E7D5A4] font-mono selection:bg-[#C89D35] selection:text-[#11100C] overflow-x-hidden printNoise">
       <Navbar />
 
-      <section className="relative pt-20 sm:pt-32 pb-8 sm:pb-12 px-4 sm:px-6 max-w-6xl mx-auto text-center border-b-2 border-[#D19A24]/40">
+      <section className="relative pt-20 sm:pt-32 pb-8 sm:pb-12 px-[var(--gutter)] sm:px-6 max-w-6xl mx-auto text-center border-b-2 border-[#D19A24]/40">
         <div className="relative z-10">
           <PageCrumbs />
           <span className="font-mono text-xs text-[#D19A24] tracking-[0.35em] uppercase font-bold mb-3 mt-3 block">
@@ -33,7 +33,7 @@ export const RecentStoriesPage = () => {
         </div>
       </section>
 
-      <section className="py-12 sm:py-20 max-w-5xl mx-auto px-4 sm:px-6">
+      <section className="py-12 sm:py-20 max-w-5xl mx-auto px-[var(--gutter)] sm:px-6">
         {loading && <ContentLoading label="Loading the latest entries…" />}
         {!loading && error && <ContentError onRetry={retry}>We couldn’t load the diary right now.</ContentError>}
         {!loading && !error && stories.length === 0 && <ContentEmpty>The first diary entries are on their way.</ContentEmpty>}
@@ -57,7 +57,7 @@ export const RecentStoriesPage = () => {
         </ul>
       </section>
 
-      <section className="py-12 sm:py-16 bg-[#181614] printNoise border-t-4 border-[#D19A24]/40 px-4 sm:px-6 text-center">
+      <section className="py-12 sm:py-16 bg-[#181614] printNoise border-t-4 border-[#D19A24]/40 px-[var(--gutter)] sm:px-6 text-center">
         <span className="font-mono text-[10px] text-[#D19A24] tracking-[0.3em] uppercase font-bold block mb-4">MORE FROM THE DIARY</span>
         <SectionNav section="Diary" />
       </section>

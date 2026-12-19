@@ -43,7 +43,7 @@ export const JoinPage = () => {
     <div className="min-h-screen bg-[#181614] text-[#E7D5A4] font-mono selection:bg-[#C89D35] selection:text-[#11100C] overflow-x-hidden">
       <Navbar />
 
-      <section className="relative pt-20 sm:pt-32 pb-10 sm:pb-20 px-4 sm:px-6 max-w-5xl mx-auto text-center">
+      <section className="relative pt-20 sm:pt-32 pb-10 sm:pb-20 px-[var(--gutter)] sm:px-6 max-w-5xl mx-auto text-center">
         <div className="relative z-10">
           <span className="font-mono text-[10px] sm:text-xs text-[#C99A2E] tracking-[0.35em] uppercase font-bold mb-3 block">
             TANGY SESSIONS // MEMBERSHIP DESK
@@ -60,7 +60,7 @@ export const JoinPage = () => {
       </section>
 
       {!selectedRole ? (
-        <section className="pb-20 px-4 sm:px-6 max-w-6xl mx-auto">
+        <section className="pb-20 px-[var(--gutter)] sm:px-6 max-w-6xl mx-auto">
           <div role="group" aria-label="How are you joining Tangy?" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
             {ROLE_CARDS.map((card) => (
               <button
@@ -112,7 +112,7 @@ export const JoinPage = () => {
           </div>
         </section>
       ) : (
-        <section className="pb-20 px-4 sm:px-6 max-w-lg mx-auto">
+        <section className="pb-20 px-[var(--gutter)] sm:px-6 max-w-lg mx-auto">
           <div className="bg-[#EFE2C0] paperTexture text-[#11100C] border-2 border-[#11100C] p-6 sm:p-10 shadow-[4px_4px_0px_#11100C]">
             <div className="flex justify-between items-center border-b-2 border-[#11100C] pb-3 mb-6">
               <div>

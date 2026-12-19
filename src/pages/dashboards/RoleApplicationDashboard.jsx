@@ -118,7 +118,7 @@ export const RoleApplicationDashboard = ({ config }) => {
     <div className="min-h-screen ui-texture text-[#E7D5A4] font-mono selection:bg-[#C99A2E] selection:text-[#11100C] overflow-x-hidden">
       <Navbar />
 
-      <section className="pt-24 sm:pt-28 pb-4 px-4 sm:px-6 max-w-6xl mx-auto">
+      <section className="pt-24 sm:pt-28 pb-4 px-[var(--gutter)] sm:px-6 max-w-6xl mx-auto">
         <div className="bg-[#191410] border-2 border-[#C99A2E] p-4 sm:p-6 shadow-[4px_4px_0px_#11100C] flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
           <div className="flex items-center gap-4">
             <div className="w-14 h-14 shrink-0 bg-[#E7D5A4] text-[#11100C] rounded-full border-2 border-[#B94717] flex items-center justify-center text-2xl">
@@ -141,7 +141,7 @@ export const RoleApplicationDashboard = ({ config }) => {
         </div>
       </section>
 
-      <section className="px-4 sm:px-6 max-w-6xl mx-auto">
+      <section className="px-[var(--gutter)] sm:px-6 max-w-6xl mx-auto">
         <nav className="flex flex-wrap gap-2 border-b-2 border-[#C99A2E]/40 pb-3 mb-6">
           {TABS.map((tab) => (
             <Link
@@ -158,7 +158,7 @@ export const RoleApplicationDashboard = ({ config }) => {
         </nav>
       </section>
 
-      <section className="px-4 sm:px-6 max-w-6xl mx-auto pb-20">
+      <section className="px-[var(--gutter)] sm:px-6 max-w-6xl mx-auto pb-20">
         {activeTab === 'applications' && (
           <div className="flex flex-col gap-4">
             {applications.length === 0 ? (

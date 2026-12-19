@@ -1,4 +1,4 @@
-// Modular SVG & CSS Decorative Texture & Print Archive Utilities for Tangy World
+// Modular SVG & CSS Decorative Texture & Print Archive Utilities for Tangy Sessions
 
 // 1–6. Full-area background patterns (notebook grid, music staff, blueprint
 // grid, warped checker, gingham, sound-wave) — RETIRED. Each section used to

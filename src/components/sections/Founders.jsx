@@ -146,7 +146,7 @@ export const Founders = () => {
       </div>
 
       {/* 2 VINTAGE DOSSIER FOLDER CARDS (ARJUNA & DEEPA) */}
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 lg:gap-16 relative z-20 items-stretch">
+      <div className="max-w-[1200px] mx-auto px-[var(--gutter)] sm:px-6 grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 lg:gap-16 relative z-20 items-stretch">
         
         {foundersData.map((founder, idx) => (
           <div 

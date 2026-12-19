@@ -254,7 +254,7 @@ export const ProfilePage = () => {
     <div className="min-h-screen bg-[#181614] text-[#E7D5A4] font-mono selection:bg-[#C89D35] selection:text-[#11100C] overflow-x-hidden">
       <Navbar />
 
-      <main className="pt-20 sm:pt-28 pb-20 px-4 sm:px-6 max-w-5xl mx-auto">
+      <main className="pt-20 sm:pt-28 pb-20 px-[var(--gutter)] sm:px-6 max-w-5xl mx-auto">
         {/* HEADER */}
         <Section delay={0}>
           <div className="bg-[#4A171D] border-2 border-[#C99A2E] p-5 sm:p-7 shadow-[4px_4px_0px_#11100C] relative overflow-hidden">

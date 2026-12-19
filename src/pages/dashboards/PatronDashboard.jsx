@@ -228,7 +228,7 @@ export const PatronDashboard = ({ overrideProfile, readOnly, demoData } = {}) =>
       <Navbar />
       {readOnly && <AdminPreviewBanner label={`Viewing Patron Portal — ${user.full_name || user.email}`} />}
 
-      <section className="pt-24 sm:pt-28 pb-4 px-4 sm:px-6 max-w-6xl mx-auto">
+      <section className="pt-24 sm:pt-28 pb-4 px-[var(--gutter)] sm:px-6 max-w-6xl mx-auto">
         <div className="bg-[#191410] border-2 border-[#C99A2E] p-4 sm:p-6 shadow-[4px_4px_0px_#11100C] flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
           <div className="flex items-center gap-4">
             <div className="w-14 h-14 shrink-0 bg-[#E7D5A4] text-[#11100C] rounded-full border-2 border-[#B94717] flex flex-col items-center justify-center text-center">
@@ -256,7 +256,7 @@ export const PatronDashboard = ({ overrideProfile, readOnly, demoData } = {}) =>
         </div>
       </section>
 
-      <section className="px-4 sm:px-6 max-w-6xl mx-auto">
+      <section className="px-[var(--gutter)] sm:px-6 max-w-6xl mx-auto">
         <nav aria-label="Dashboard sections" className="flex flex-wrap gap-2 border-b-2 border-[#C99A2E]/40 pb-3 mb-6">
           {TABS.map((tab) => (
             <Link
@@ -273,7 +273,7 @@ export const PatronDashboard = ({ overrideProfile, readOnly, demoData } = {}) =>
         </nav>
       </section>
 
-      <section className="px-4 sm:px-6 max-w-6xl mx-auto pb-20">
+      <section className="px-[var(--gutter)] sm:px-6 max-w-6xl mx-auto pb-20">
         {bookingsError && (
           <div role="alert" className="mb-4 p-4 border-2 border-[#B94717] bg-[#191410] font-mono text-[11px] font-bold text-[#E7D5A4] flex flex-wrap items-center justify-between gap-3">
             <span>{bookingsError}</span>

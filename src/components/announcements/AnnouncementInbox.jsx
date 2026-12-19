@@ -112,7 +112,10 @@ export function AnnouncementInbox() {
   const label = unread ? `Announcements, ${unread} new` : 'Announcements';
 
   return (
-    <div className="relative flex">
+    // Not positioned on phones: the panel then anchors to the header itself (the
+    // nearest positioned box), so it always opens just below it, however tall
+    // the header is (the iOS app adds the status-bar inset to it).
+    <div className="flex sm:relative">
       <button
         ref={buttonRef}
         type="button"
@@ -121,7 +124,7 @@ export function AnnouncementInbox() {
         aria-expanded={open}
         aria-controls={panelId}
         data-announcement-inbox
-        className="relative inline-flex items-center justify-center w-10 min-h-[36px] text-[#EFE2C0] hover:text-[#C99A2E] transition-colors"
+        className="relative inline-flex items-center justify-center w-11 min-h-[36px] before:absolute before:inset-x-0 before:-inset-y-1 before:content-[''] text-[#EFE2C0] hover:text-[#C99A2E] transition-colors"
       >
         <EnvelopeIcon />
         {unread > 0 && (
@@ -146,9 +149,9 @@ export function AnnouncementInbox() {
             exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -6, scale: 0.98 }}
             transition={{ duration: 0.18, ease: 'easeOut' }}
             style={{ transformOrigin: 'top right' }}
-            // Fixed below the header on phones (full width minus the page
-            // gutters); anchored under the icon from sm up.
-            className="fixed left-4 right-4 top-[60px] sm:absolute sm:left-auto sm:right-0 sm:top-full sm:mt-3 sm:w-80 z-[10001] bg-[#EFE2C0] paperTexture text-[#181614] border border-[#181614] shadow-[4px_4px_0_rgba(24,22,20,0.6)] normal-case tracking-normal"
+            // Phones: full width under the header, inside the page gutters.
+            // From sm up: under the icon. Above the Index toggle (z-[10002]).
+            className="absolute left-[var(--gutter)] right-[var(--gutter)] top-full mt-2 sm:left-auto sm:right-0 sm:mt-3 sm:w-80 z-[10003] bg-[#EFE2C0] paperTexture text-[#181614] border border-[#181614] shadow-[4px_4px_0_rgba(24,22,20,0.6)] normal-case tracking-normal"
           >
             <div className="flex items-baseline justify-between gap-3 px-3 pt-3 pb-2 border-b border-[#181614]/20">
               <span className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#C2272A]">Notices</span>

@@ -26,7 +26,7 @@ export const BlogsPage = () => {
       <Navbar />
 
       {/* PAGE HERO */}
-      <section id="journal" className="relative pt-20 md:pt-28 pb-12 px-4 sm:px-6 max-w-6xl mx-auto text-center border-b-2 border-[#D19A24]/40">
+      <section id="journal" className="relative pt-20 md:pt-28 pb-12 px-[var(--gutter)] sm:px-6 max-w-6xl mx-auto text-center border-b-2 border-[#D19A24]/40">
         <span className="font-mono text-xs text-[#D19A24] tracking-[0.35em] uppercase font-bold mb-3 block">
           TANGY EDITORIALS // SHOW STORIES & MUSIC LAUNCHES
         </span>
@@ -56,7 +56,7 @@ export const BlogsPage = () => {
       </section>
 
       {/* BLOG ENTRIES */}
-      <section id="behind-the-scenes" className="py-12 sm:py-20 max-w-5xl mx-auto px-4 sm:px-6 flex flex-col gap-8 sm:gap-12">
+      <section id="behind-the-scenes" className="py-12 sm:py-20 max-w-5xl mx-auto px-[var(--gutter)] sm:px-6 flex flex-col gap-8 sm:gap-12">
         {loading && <ContentLoading label="Loading the diary…" />}
         {!loading && error && <ContentError onRetry={retry}>We couldn’t load the diary right now.</ContentError>}
         {!loading && !error && filteredEntries.length === 0 && (
@@ -122,7 +122,7 @@ export const BlogsPage = () => {
       </section>
 
       {/* CTA TO INNER CIRCLE */}
-      <section className="bg-[#181614] printNoise border-t-4 border-[#D19A24]/40 py-12 sm:py-16 px-4 sm:px-6 text-center">
+      <section className="bg-[#181614] printNoise border-t-4 border-[#D19A24]/40 py-12 sm:py-16 px-[var(--gutter)] sm:px-6 text-center">
         <span className="font-mono text-xs text-[#D19A24] tracking-[0.3em] uppercase font-bold block mb-3">
           NEVER MISS AN ENTRY
         </span>

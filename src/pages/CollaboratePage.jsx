@@ -56,7 +56,7 @@ export const CollaboratePage = () => {
       <Navbar />
 
       {/* PAGE HERO */}
-      <section className="relative pt-20 sm:pt-32 pb-10 sm:pb-16 px-4 sm:px-6 max-w-6xl mx-auto text-center border-b-2 border-[#C99A2E]/40">
+      <section className="relative pt-20 sm:pt-32 pb-10 sm:pb-16 px-[var(--gutter)] sm:px-6 max-w-6xl mx-auto text-center border-b-2 border-[#C99A2E]/40">
 
         <div className="relative z-10">
           <span className="font-mono text-[10px] sm:text-xs text-[#C99A2E] tracking-[0.35em] uppercase font-bold mb-3 block">
@@ -72,7 +72,7 @@ export const CollaboratePage = () => {
       </section>
 
       {/* STATS BANNER */}
-      <section className="bg-[#EFE2C0] paperTexture border-y-4 border-[#11100C] py-5 sm:py-7 px-4">
+      <section className="bg-[#EFE2C0] paperTexture border-y-4 border-[#11100C] py-5 sm:py-7 px-[var(--gutter)] sm:px-4">
         <div className="grid grid-cols-2 gap-y-5 sm:gap-y-0 sm:grid-cols-4 max-w-5xl mx-auto text-center">
           {[
             { num: '32+', label: 'SESSIONS PRODUCED' },
@@ -89,7 +89,7 @@ export const CollaboratePage = () => {
       </section>
 
       {/* 3 COLLABORATION TRACKS */}
-      <section className="py-12 sm:py-20 max-w-6xl mx-auto px-4 sm:px-6 flex flex-col gap-10 sm:gap-14">
+      <section className="py-12 sm:py-20 max-w-6xl mx-auto px-[var(--gutter)] sm:px-6 flex flex-col gap-10 sm:gap-14">
         {COLLABORATION_TRACKS.map((track, idx) => (
           <div
             key={track.id}

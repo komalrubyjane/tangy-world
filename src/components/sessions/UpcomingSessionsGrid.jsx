@@ -47,7 +47,7 @@ export const UpcomingSessionsGrid = () => {
       {!loading && error && <div className={NOTICE} role="alert">WE COULDN’T LOAD THE SESSIONS RIGHT NOW — PLEASE TRY AGAIN SHORTLY.</div>}
       {!loading && !error && shown.length === 0 && <div className={NOTICE}>NO SESSIONS MATCH THIS FILTER YET — CHECK BACK SOON.</div>}
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-10">
+      <div className="max-w-7xl mx-auto px-[var(--gutter)] sm:px-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-10">
         {!loading && shown.map((evt, idx) => (
           <PosterEventCard
             key={evt.id}

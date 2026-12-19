@@ -14,7 +14,7 @@ export const CrewApplyPage = () => {
     <div className="min-h-screen bg-[#4A171D] text-[#ecdcaf] font-mono selection:bg-[#EFE2C0] selection:text-[#8a2320] overflow-x-hidden pt-16 pb-20 textileTexture">
       <Navbar />
 
-      <main className="w-full max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
+      <main className="w-full max-w-3xl mx-auto px-[var(--gutter)] sm:px-6 lg:px-8 pt-10">
         <div className="flex items-center gap-4 flex-wrap">
           <PageCrumbs className="[&_ol]:justify-start" />
           <button

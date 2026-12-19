@@ -1,5 +1,5 @@
 /* global __TANGY_DEV_TOOLS__ */
-import { useState, useCallback, lazy, Suspense } from 'react';
+import { useState, lazy, Suspense } from 'react';
 import { RouteErrorBoundary } from './components/RouteErrorBoundary';
 import { BrowserRouter, Routes, Route, Navigate, useNavigate, useLocation, useParams } from 'react-router-dom';
 import { LEGACY_TAB as ARTIST_LEGACY_TAB, isArtistWorkspace } from './artist/portal/portalNav';
@@ -18,7 +18,6 @@ const DevPortalStrip = (import.meta.env.DEV && __TANGY_DEV_TOOLS__)
 import { CustomCursor } from './components/ui/CustomCursor';
 import { Navbar } from './components/layout/Navbar';
 import { Menu } from './components/sections/Menu';
-import { CurtainOverlay } from './components/ui/CurtainOverlay';
 import { MicNavRail } from './components/ui/MicNavRail';
 
 // Museum Interactive Modals & Dock
@@ -185,17 +184,12 @@ function MainWorld() {
   usePageMeta({});
   const navigate = useNavigate();
   const [isProgrammeOpen, setIsProgrammeOpen] = useState(false);
-  const [showUiControls, setShowUiControls] = useState(false);
 
   // Museum Modals State
   const [isSoundArchiveOpen, setIsSoundArchiveOpen] = useState(false);
   const [isVinylOpen, setIsVinylOpen] = useState(false);
   const [isProgrammeBoardOpen, setIsProgrammeBoardOpen] = useState(false);
   const [isArchiveSpreadOpen, setIsArchiveSpreadOpen] = useState(false);
-
-  // Stable reference — CurtainOverlay's effect depends on `onComplete`; a new
-  // function identity per render would restart its GSAP timeline mid-flight.
-  const handleCurtainComplete = useCallback(() => setShowUiControls(true), []);
 
   const handleNavigateBooking = (evt) => {
     navigate(`/sessions/${evt.slug || evt.id}`);
@@ -238,20 +232,15 @@ function MainWorld() {
 
       {/* UNIFIED SINGLE MASTER SITE EXPERIENCE FOR ALL SCREEN SIZES */}
       <>
-        {/* Temporary Theatre Curtain Opening Overlay */}
-        <CurtainOverlay onComplete={handleCurtainComplete} />
-
         {/* Fixed 1970s Printed Navbar */}
-        {showUiControls && (
-          <Navbar onOpenProgramme={() => setIsProgrammeOpen(true)} />
-        )}
+        <Navbar onOpenProgramme={() => setIsProgrammeOpen(true)} />
 
         {/* Vintage Concert Programme Overlay */}
         <Menu isOpen={isProgrammeOpen} onClose={() => setIsProgrammeOpen(false)} />
 
         {/* Right-side chapter rail — the microphone lives here now, as one
             purposeful navigation control instead of a free-floating object. */}
-        {showUiControls && <MicNavRail />}
+        <MicNavRail />
 
         <div className="tangy-world pt-0 overflow-x-hidden">
           <main>

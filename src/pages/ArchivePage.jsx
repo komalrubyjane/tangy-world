@@ -46,7 +46,7 @@ export const ArchivePage = () => {
       )}
 
       {/* PAGE HERO */}
-      <section id="session-archive" className="relative pt-20 sm:pt-32 pb-10 sm:pb-16 px-4 sm:px-6 max-w-6xl mx-auto text-center border-b-2 border-[#C99A2E]/40">
+      <section id="session-archive" className="relative pt-20 sm:pt-32 pb-10 sm:pb-16 px-[var(--gutter)] sm:px-6 max-w-6xl mx-auto text-center border-b-2 border-[#C99A2E]/40">
 
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden select-none opacity-[0.04]">
           <span className="font-condensed text-[16vw] leading-none text-[#E7D5A4] font-bold uppercase">ARCHIVE</span>
@@ -84,7 +84,7 @@ export const ArchivePage = () => {
       <ArchiveIndex />
 
       {/* 35MM CONTACT SHEETS GRID */}
-      <section id="contact-sheets" className="py-10 sm:py-16 max-w-7xl mx-auto px-4 sm:px-6">
+      <section id="contact-sheets" className="py-10 sm:py-16 max-w-7xl mx-auto px-[var(--gutter)] sm:px-6">
         <div className="font-mono text-[10px] text-[#C99A2E] font-bold uppercase tracking-[0.3em] mb-6 border-b border-[#C99A2E]/30 pb-2">
           CONTACT SHEET PRINTS — {filteredGallery.length} FRAMES
         </div>
@@ -122,7 +122,7 @@ export const ArchivePage = () => {
 
       {/* MUSEUM TIMELINE SECTION */}
       {milestones.length > 0 && (
-      <section id="museum-timeline" className="py-12 sm:py-16 max-w-6xl mx-auto px-4 sm:px-6 bg-[#211915] printNoise border-t-4 border-[#C99A2E]/40 my-8">
+      <section id="museum-timeline" className="py-12 sm:py-16 max-w-6xl mx-auto px-[var(--gutter)] sm:px-6 bg-[#211915] printNoise border-t-4 border-[#C99A2E]/40 my-8">
         <div className="text-center mb-8">
           <span className="font-mono text-[10px] text-[#C99A2E] font-bold uppercase tracking-[0.3em] block mb-2">
             ARCHIVAL CHRONOLOGY
@@ -145,7 +145,7 @@ export const ArchivePage = () => {
 
       {/* PAST MEMORIES / ARCHIVE OBJECTS */}
       {artefacts.length > 0 && (
-      <section id="past-memories" className="py-10 sm:py-16 max-w-6xl mx-auto px-4 sm:px-6">
+      <section id="past-memories" className="py-10 sm:py-16 max-w-6xl mx-auto px-[var(--gutter)] sm:px-6">
         <div className="font-mono text-[10px] text-[#C99A2E] font-bold uppercase tracking-[0.3em] mb-6 border-b border-[#C99A2E]/30 pb-2">
           PAST MEMORIES // PHYSICAL ARTEFACTS & FIELD DOCUMENTS
         </div>

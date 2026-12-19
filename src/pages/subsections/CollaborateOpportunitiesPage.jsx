@@ -50,7 +50,7 @@ export const CollaborateOpportunitiesPage = () => {
     <div className="min-h-screen bg-[#181614] text-[#E7D5A4] font-mono selection:bg-[#C89D35] selection:text-[#11100C] overflow-x-hidden printNoise">
       <Navbar />
 
-      <section className="relative pt-20 sm:pt-32 pb-10 sm:pb-16 px-4 sm:px-6 max-w-6xl mx-auto text-center border-b-2 border-[#C99A2E]/40">
+      <section className="relative pt-20 sm:pt-32 pb-10 sm:pb-16 px-[var(--gutter)] sm:px-6 max-w-6xl mx-auto text-center border-b-2 border-[#C99A2E]/40">
         <div className="relative z-10">
           <PageCrumbs />
           <span className="font-mono text-[10px] sm:text-xs text-[#C99A2E] tracking-[0.35em] uppercase font-bold mb-3 mt-3 block">
@@ -65,7 +65,7 @@ export const CollaborateOpportunitiesPage = () => {
         </div>
       </section>
 
-      <section className="py-12 sm:py-20 max-w-6xl mx-auto px-4 sm:px-6 flex flex-col gap-10 sm:gap-14">
+      <section className="py-12 sm:py-20 max-w-6xl mx-auto px-[var(--gutter)] sm:px-6 flex flex-col gap-10 sm:gap-14">
         {COLLABORATION_TRACKS.map((track, idx) => (
           <div key={track.id} className="border-2 border-[#11100C] p-6 sm:p-10 shadow-[4px_4px_0px_#11100C] sm:shadow-[4px_4px_0px_#11100C] relative overflow-hidden" style={{ backgroundColor: track.bg, color: track.text }}>
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b-2 border-current pb-3 mb-6 font-mono text-[10px] sm:text-xs font-bold uppercase gap-1">

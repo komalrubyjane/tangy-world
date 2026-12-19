@@ -108,11 +108,11 @@ export const ArtistNavbar = () => {
         <Link
           to="/"
           onClick={() => playSFX('ticketClick')}
-          aria-label="Back to Tangy World"
+          aria-label="Back to Tangy Sessions"
           className="inline-flex items-center gap-1.5 min-h-[40px] px-2.5 sm:px-3 border border-[#ecdcaf]/35 text-[#ecdcaf] hover:text-[#d1a437] hover:border-[#d1a437] uppercase font-bold text-[9.5px] sm:text-[10px] whitespace-nowrap transition-colors"
         >
           <span aria-hidden="true">←</span>
-          <span aria-hidden="true"><span className="hidden sm:inline">Back to </span>Tangy World</span>
+          <span aria-hidden="true"><span className="hidden sm:inline">Back to </span>Tangy Sessions</span>
         </Link>
 
         {user && (

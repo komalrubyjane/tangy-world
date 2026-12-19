@@ -16,7 +16,7 @@ const PrivateOfferingPage = ({ slug }) => {
     <div className="min-h-screen bg-[#181614] text-[#ecdcaf] font-mono selection:bg-[#EFE2C0] selection:text-[#315D73] overflow-x-hidden pt-16 pb-20 printNoise">
       <Navbar />
 
-      <main className="w-full max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
+      <main className="w-full max-w-3xl mx-auto px-[var(--gutter)] sm:px-6 lg:px-8 pt-10">
         <PageCrumbs className="[&_ol]:justify-start" />
 
         <div className="mt-6 mb-8 text-left">

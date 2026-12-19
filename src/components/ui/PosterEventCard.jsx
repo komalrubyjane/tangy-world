@@ -61,20 +61,22 @@ export const PosterEventCard = ({ event: evt, idx, onBook }) => {
           {/* Ticket panel */}
           <div className="relative flex-1 flex flex-col">
             <TornPaperEdgeTop fill="#F5E9C9" />
-            <div className="flex-1 flex flex-col bg-[#F5E9C9] px-3 sm:px-4 pt-6 md:pt-7 pb-4">
+            <div className="flex-1 flex flex-col bg-[#F5E9C9] px-4 pt-6 md:pt-7 pb-4">
               <h3 className="t-h3 m-0 line-clamp-2">{evt.title}</h3>
               <p className="t-label text-[#B5532A] mt-1 mb-3">{evt.artist}</p>
 
-              <div className="grid grid-cols-3 divide-x divide-[#181614]/20 border-y border-[#181614]/60 py-2 mb-3">
-                <div className="pr-2 min-w-0">
+              {/* Phones: venue on its own row, then sound | time (three narrow
+                  columns wrapped every value onto 2–3 lines). sm+: one row. */}
+              <div className="grid grid-cols-2 sm:grid-cols-3 border-y border-[#181614]/60 mb-3">
+                <div className="col-span-2 sm:col-span-1 min-w-0 py-2 sm:pr-2 border-b border-[#181614]/20 sm:border-b-0">
                   <span className="block t-meta text-[#B5532A]">Venue</span>
                   <span className="block font-mono text-[11px] leading-snug line-clamp-2">{evt.venue}</span>
                 </div>
-                <div className="px-2 min-w-0">
+                <div className="min-w-0 py-2 pr-2 sm:px-2 sm:border-l border-[#181614]/20">
                   <span className="block t-meta text-[#B5532A]">Sound</span>
                   <span className="block font-mono text-[11px] leading-snug line-clamp-2">{evt.tags?.slice(0, 2).join(' · ') || '—'}</span>
                 </div>
-                <div className="pl-2 min-w-0">
+                <div className="min-w-0 py-2 pl-2 border-l border-[#181614]/20">
                   <span className="block t-meta text-[#B5532A]">Time</span>
                   <span className="block font-mono text-[11px] leading-snug">{evt.time}</span>
                 </div>

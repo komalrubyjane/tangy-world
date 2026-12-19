@@ -87,14 +87,14 @@ export const Navbar = () => {
   }, [isMobileMenuOpen, lenis]);
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-[9999] bg-[#181614] border-b border-[#EFE2C0]/12 px-4 md:px-8 py-3 flex items-center justify-between text-[#EFE2C0] font-mono text-[10px] md:text-[11px] tracking-widest">
+    <header className="fixed top-0 left-0 right-0 z-[9999] bg-[#181614] border-b border-[#EFE2C0]/12 px-[var(--gutter)] md:px-8 py-3 flex items-center justify-between text-[#EFE2C0] font-mono text-[10px] md:text-[11px] tracking-widest">
       
       {/* LEFT: BRAND LOGO */}
       <Link
         to="/"
         onClick={onLinkClick}
         aria-label="Tangy Sessions, home"
-        className="flex items-center gap-2.5 group"
+        className="relative flex items-center gap-2.5 group before:absolute before:-inset-1 before:content-['']"
       >
         <img
           src="/brand/tangy-logo-header.png"
@@ -207,7 +207,7 @@ export const Navbar = () => {
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             aria-expanded={isMobileMenuOpen}
             aria-controls="archive-index-panel"
-            className="min-h-[36px] border border-[#C99A2E] text-[#C99A2E] px-3 font-mono text-[10px] font-bold uppercase tracking-widest z-[10002] relative"
+            className="min-h-[36px] border border-[#C99A2E] text-[#C99A2E] px-3 font-mono text-[10px] font-bold uppercase tracking-widest z-[10002] relative before:absolute before:-inset-x-0 before:-inset-y-1 before:content-['']"
           >
             {isMobileMenuOpen ? 'Close ✕' : 'Index ☰'}
           </button>

@@ -16,7 +16,7 @@ export const AboutPage = () => {
       <Navbar />
 
       {/* ABOUT HERO — Responsive */}
-      <section className="relative pt-20 sm:pt-32 pb-10 sm:pb-20 px-4 sm:px-6 max-w-6xl mx-auto text-center border-b-2 border-[#C99A2E]/30">
+      <section className="relative pt-20 sm:pt-32 pb-10 sm:pb-20 px-[var(--gutter)] sm:px-6 max-w-6xl mx-auto text-center border-b-2 border-[#C99A2E]/30">
 
         {/* Giant faded watermark */}
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden select-none opacity-[0.04]">
@@ -39,7 +39,7 @@ export const AboutPage = () => {
       </section>
 
       {/* TANGY NUMBERS STRIP */}
-      <section className="bg-[#EFE2C0] paperTexture border-y-4 border-[#11100C] py-5 sm:py-7 px-4">
+      <section className="bg-[#EFE2C0] paperTexture border-y-4 border-[#11100C] py-5 sm:py-7 px-[var(--gutter)] sm:px-4">
         <div className="grid grid-cols-2 gap-y-5 sm:gap-y-0 sm:grid-cols-4 max-w-5xl mx-auto text-center">
           {[
             { num: '2016', label: 'FOUNDED' },
@@ -68,7 +68,7 @@ export const AboutPage = () => {
       <Founders />
 
       {/* MISSION & VISION SUMMARY CARD */}
-      <section className="py-16 sm:py-24 bg-[#211915] printNoise border-t-8 border-[#11100C] px-4 sm:px-6">
+      <section className="py-16 sm:py-24 bg-[#211915] printNoise border-t-8 border-[#11100C] px-[var(--gutter)] sm:px-6">
         <div className="max-w-4xl mx-auto bg-[#EFE2C0] paperTexture text-[#11100C] p-6 sm:p-10 md:p-14 border-2 border-[#11100C] shadow-[4px_4px_0px_#11100C] sm:shadow-[4px_4px_0px_#11100C]">
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b-2 border-[#11100C] pb-3 mb-4 sm:mb-6 font-mono text-xs font-bold uppercase gap-1">
             <span>MISSION &amp; VISION</span>

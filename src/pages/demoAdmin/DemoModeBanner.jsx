@@ -18,7 +18,7 @@ export const DemoModeBanner = () => {
 
   return (
     <div className="sticky top-0 z-[500] bg-[#8B2E00] text-[#E7D5A4] border-b-2 border-[#11100C]">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div className="max-w-6xl mx-auto px-[var(--gutter)] sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <span className="w-1.5 h-1.5 rounded-full bg-[#E7D5A4] animate-pulse shrink-0" />
           <span className="font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-widest">

@@ -68,7 +68,7 @@ export const StatTile = ({ label, value, sub }) => (
 // banner is a UI affordance, not the security boundary (RLS is).
 export const AdminPreviewBanner = ({ label }) => (
   <div className="sticky top-[61px] xl:top-[50px] z-[90] bg-[#B94717] text-[#E7D5A4] border-b-2 border-[#11100C]">
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+    <div className="max-w-6xl mx-auto px-[var(--gutter)] sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
       <div className="flex items-center gap-2">
         <span className="w-1.5 h-1.5 rounded-full bg-[#E7D5A4] animate-pulse shrink-0" />
         <span className="font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-widest">
@@ -91,7 +91,7 @@ export const PortalShell = ({ icon, roleLabel, title, subtitle, statusBadge, tab
     <Navbar />
     {preview && <AdminPreviewBanner label={preview.label} />}
 
-    <section className="pt-24 sm:pt-28 pb-4 px-4 sm:px-6 max-w-6xl mx-auto">
+    <section className="pt-24 sm:pt-28 pb-4 px-[var(--gutter)] sm:px-6 max-w-6xl mx-auto">
       <div className="bg-[#191410] border-2 border-[#C99A2E] p-4 sm:p-6 shadow-[4px_4px_0px_#11100C] flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div className="flex items-center gap-4">
           <div className="w-14 h-14 shrink-0 bg-[#E7D5A4] text-[#11100C] rounded-full border-2 border-[#B94717] flex items-center justify-center text-2xl">
@@ -115,7 +115,7 @@ export const PortalShell = ({ icon, roleLabel, title, subtitle, statusBadge, tab
       </div>
     </section>
 
-    <section className="px-4 sm:px-6 max-w-6xl mx-auto">
+    <section className="px-[var(--gutter)] sm:px-6 max-w-6xl mx-auto">
       <nav aria-label="Portal sections" className="flex gap-2 overflow-x-auto border-b-2 border-[#C99A2E]/40 pb-3 mb-6 -mx-1 px-1">
         {tabs.map((tab) => {
           const cls = `shrink-0 inline-flex items-center min-h-[36px] px-3 py-2 text-[10px] sm:text-xs font-bold tracking-wider uppercase border transition-colors ${
@@ -130,7 +130,7 @@ export const PortalShell = ({ icon, roleLabel, title, subtitle, statusBadge, tab
       </nav>
     </section>
 
-    <section className="px-4 sm:px-6 max-w-6xl mx-auto pb-20">{children}</section>
+    <section className="px-[var(--gutter)] sm:px-6 max-w-6xl mx-auto pb-20">{children}</section>
 
     <Footer />
   </div>

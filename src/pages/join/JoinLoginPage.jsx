@@ -29,7 +29,7 @@ export const JoinLoginPage = () => {
   return (
     <div className="min-h-screen bg-[#181614] text-[#E7D5A4] font-mono overflow-x-hidden">
       <Navbar />
-      <section className="pt-20 md:pt-28 pb-20 px-4 sm:px-6 max-w-4xl mx-auto grid grid-cols-1 lg:grid-cols-[1fr_1.1fr] gap-8 items-start">
+      <section className="pt-20 md:pt-28 pb-20 px-[var(--gutter)] sm:px-6 max-w-4xl mx-auto grid grid-cols-1 lg:grid-cols-[1fr_1.1fr] gap-8 items-start">
         <div className="bg-[#EFE2C0] paperTexture text-[#11100C] border-2 border-[#11100C] p-6 sm:p-10 shadow-[4px_4px_0px_#11100C]">
           <span className="font-mono text-[10px] font-bold text-[#B94717] uppercase tracking-widest">TANGY PROFILE // SIGN IN</span>
           <h1 className="font-condensed text-2xl font-bold uppercase mb-6 mt-1">WELCOME BACK</h1>

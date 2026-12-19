@@ -151,7 +151,7 @@ export const Spaces = () => {
       </section>
 
       {/* MOBILE: Static Venue Cards Stack */}
-      <section ref={mobileRef} id="spaces-mobile" className="relative w-full bg-[#181614] printNoise text-[#E7D5A4] py-16 px-4 border-t-8 border-[#5A120D] lg:hidden">
+      <section ref={mobileRef} id="spaces-mobile" className="relative w-full bg-[#181614] printNoise text-[#E7D5A4] py-16 px-[var(--gutter)] sm:px-4 border-t-8 border-[#5A120D] lg:hidden">
 
         <div className="relative z-10 text-center mb-10">
           <span className="font-mono text-[10px] text-[#C99A2E] tracking-[0.35em] font-bold uppercase block mb-2">

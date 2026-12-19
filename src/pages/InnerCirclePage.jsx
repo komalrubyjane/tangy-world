@@ -71,7 +71,7 @@ export const InnerCirclePage = () => {
       <Navbar />
 
       {/* PAGE HERO */}
-      <section className="relative pt-20 md:pt-28 pb-10 px-4 sm:px-6 max-w-5xl mx-auto text-center border-b-2 border-[#C99A2E]/40">
+      <section className="relative pt-20 md:pt-28 pb-10 px-[var(--gutter)] sm:px-6 max-w-5xl mx-auto text-center border-b-2 border-[#C99A2E]/40">
 
         {/* Big watermark text */}
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden opacity-[0.04] select-none">
@@ -92,7 +92,7 @@ export const InnerCirclePage = () => {
       </section>
 
       {/* WHY JOIN — Stats Banner */}
-      <section className="bg-[#4A171D] textileTexture border-y-4 border-[#11100C] py-6 sm:py-8 px-4">
+      <section className="bg-[#4A171D] textileTexture border-y-4 border-[#11100C] py-6 sm:py-8 px-[var(--gutter)] sm:px-4">
         <div className="grid grid-cols-2 gap-y-5 sm:gap-y-0 sm:grid-cols-4 max-w-5xl mx-auto text-center">
           {[
             { num: '2,400+', label: 'INNER CIRCLE MEMBERS' },
@@ -109,7 +109,7 @@ export const InnerCirclePage = () => {
       </section>
 
       {/* MEMBERSHIP TIERS */}
-      <section className="py-14 sm:py-24 max-w-5xl mx-auto px-4 sm:px-6">
+      <section className="py-14 sm:py-24 max-w-5xl mx-auto px-[var(--gutter)] sm:px-6">
         <div className="text-center mb-10 sm:mb-14">
           <span className="font-mono text-[10px] text-[#C99A2E] tracking-[0.35em] uppercase font-bold block mb-2">
             CHOOSE YOUR MEMBERSHIP TIER
@@ -253,7 +253,7 @@ export const InnerCirclePage = () => {
       </section>
 
       {/* TESTIMONIALS */}
-      <section className="bg-[#181614] printNoise border-t-4 border-[#C99A2E]/30 py-12 sm:py-16 px-4 sm:px-6">
+      <section className="bg-[#181614] printNoise border-t-4 border-[#C99A2E]/30 py-12 sm:py-16 px-[var(--gutter)] sm:px-6">
         <div className="max-w-4xl mx-auto">
           <h3 className="display text-3xl sm:text-5xl text-[#E3D4AC] text-center mb-8 sm:mb-12">WHAT MEMBERS SAY</h3>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 sm:gap-6">

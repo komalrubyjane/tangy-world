@@ -22,7 +22,7 @@ export const BackToSite = ({ compact = false, className = '', onClick }) => (
   <Link
     to="/"
     onClick={onClick}
-    aria-label={compact ? 'Back to Tangy World' : undefined}
+    aria-label={compact ? 'Back to Tangy Sessions' : undefined}
     className={cx(
       'inline-flex items-center gap-2 min-h-[44px] rounded-md text-[#E7D5A4]/85 hover:text-[#F3E7C9] hover:bg-[#E7D5A4]/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C99A2E]',
       compact ? 'min-w-[44px] justify-center' : 'px-3 font-mono text-[11px] uppercase tracking-[0.18em]',
@@ -30,7 +30,7 @@ export const BackToSite = ({ compact = false, className = '', onClick }) => (
     )}
   >
     <PIcon name="ArrowLeft" size={compact ? 20 : 16} />
-    {!compact && <span>Back to Tangy World</span>}
+    {!compact && <span>Back to Tangy Sessions</span>}
   </Link>
 );
 

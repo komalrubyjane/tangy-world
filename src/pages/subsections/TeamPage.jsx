@@ -10,7 +10,7 @@ export const TeamPage = () => {
     <div className="min-h-screen bg-[#181614] text-[#E7D5A4] font-mono selection:bg-[#211915] selection:text-[#E7D5A4] overflow-x-hidden printNoise">
       <Navbar />
 
-      <section className="relative pt-20 sm:pt-32 pb-10 sm:pb-16 px-4 sm:px-6 max-w-6xl mx-auto text-center border-b-2 border-[#C99A2E]/30">
+      <section className="relative pt-20 sm:pt-32 pb-10 sm:pb-16 px-[var(--gutter)] sm:px-6 max-w-6xl mx-auto text-center border-b-2 border-[#C99A2E]/30">
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden select-none opacity-[0.04]">
           <span className="font-condensed text-[16vw] leading-none text-[#E7D5A4] font-bold uppercase">TEAM</span>
         </div>
@@ -31,7 +31,7 @@ export const TeamPage = () => {
       <Founders />
 
       {/* TEAM — typography-based editorial cards (no photos on file for these members) */}
-      <section className="py-16 sm:py-24 px-4 sm:px-6 bg-[#181614] printNoise border-t-8 border-[#D19A24]">
+      <section className="py-16 sm:py-24 px-[var(--gutter)] sm:px-6 bg-[#181614] printNoise border-t-8 border-[#D19A24]">
         <div className="max-w-5xl mx-auto text-center mb-10 sm:mb-14">
           <span className="font-mono text-[10px] sm:text-xs font-bold text-[#D19A24] tracking-[0.35em] uppercase mb-2 block">
             OPENED ARCHIVAL DESK FOLDER // FILE 002
@@ -62,7 +62,7 @@ export const TeamPage = () => {
         </div>
       </section>
 
-      <section className="py-12 sm:py-16 bg-[#211915] printNoise border-t-8 border-[#11100C] px-4 sm:px-6 text-center">
+      <section className="py-12 sm:py-16 bg-[#211915] printNoise border-t-8 border-[#11100C] px-[var(--gutter)] sm:px-6 text-center">
         <span className="font-mono text-[10px] text-[#C99A2E] tracking-[0.3em] uppercase font-bold block mb-4">
           CONTINUE READING
         </span>

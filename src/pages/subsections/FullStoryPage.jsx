@@ -10,7 +10,7 @@ export const FullStoryPage = () => {
       <Navbar />
 
       {/* HERO */}
-      <section className="relative pt-20 sm:pt-32 pb-10 sm:pb-16 px-4 sm:px-6 max-w-5xl mx-auto text-center border-b-2 border-[#C99A2E]/30">
+      <section className="relative pt-20 sm:pt-32 pb-10 sm:pb-16 px-[var(--gutter)] sm:px-6 max-w-5xl mx-auto text-center border-b-2 border-[#C99A2E]/30">
         <div className="relative z-10">
           <PageCrumbs />
           <span className="font-mono text-[10px] sm:text-xs text-[#C99A2E] tracking-[0.35em] uppercase font-bold mb-3 mt-3 block">
@@ -26,7 +26,7 @@ export const FullStoryPage = () => {
       </section>
 
       {/* EDITORIAL LONG READ */}
-      <section className="py-14 sm:py-20 px-4 sm:px-6">
+      <section className="py-14 sm:py-20 px-[var(--gutter)] sm:px-6">
         <article className="max-w-3xl mx-auto bg-[#EFE2C0] paperTexture text-[#11100C] p-6 sm:p-12 md:p-16 border-2 border-[#11100C] shadow-[4px_4px_0px_#11100C] sm:shadow-[4px_4px_0px_#11100C]">
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b-2 border-[#11100C] pb-3 mb-8 font-mono text-[10px] sm:text-xs font-bold uppercase gap-1">
             <span>DISPATCH NO. 0001-FS</span>
@@ -122,7 +122,7 @@ export const FullStoryPage = () => {
       </section>
 
       {/* CROSS-LINKS */}
-      <section className="py-12 sm:py-16 bg-[#211915] printNoise border-t-8 border-[#11100C] px-4 sm:px-6 text-center">
+      <section className="py-12 sm:py-16 bg-[#211915] printNoise border-t-8 border-[#11100C] px-[var(--gutter)] sm:px-6 text-center">
         <span className="font-mono text-[10px] text-[#C99A2E] tracking-[0.3em] uppercase font-bold block mb-4">
           READ THE INDIVIDUAL CHAPTERS
         </span>

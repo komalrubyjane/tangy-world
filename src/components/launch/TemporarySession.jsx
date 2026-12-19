@@ -15,7 +15,7 @@ export const TemporarySession = ({ session = TEMPORARY_SESSION, formUrl = TEMP_S
   ].filter(([, value]) => value);
 
   return (
-    <section className="pt-10 pb-16 px-4 sm:px-6" aria-label="Next session" data-temporary-session>
+    <section className="pt-10 pb-16 px-[var(--gutter)] sm:px-6" aria-label="Next session" data-temporary-session>
       <article className="relative max-w-xl mx-auto bg-[#181614] p-2 sm:p-2.5 paperShadow">
         <div className="relative bg-[#EDE0C0] paperTexture text-[#181614] overflow-hidden flex">
           <div className="relative w-6 shrink-0 bg-[#B5532A]" aria-hidden="true">

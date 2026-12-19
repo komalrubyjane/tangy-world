@@ -10,7 +10,7 @@ export const ConcertCulturePage = () => {
     <div className="theme-sessions min-h-screen text-[#E7D5A4] font-mono selection:bg-[#211915] selection:text-[#E7D5A4] overflow-x-hidden printNoise">
       <Navbar />
 
-      <section className="relative pt-20 sm:pt-32 pb-10 sm:pb-16 px-4 sm:px-6 max-w-5xl mx-auto text-center border-b-2 border-[#C99A2E]/40">
+      <section className="relative pt-20 sm:pt-32 pb-10 sm:pb-16 px-[var(--gutter)] sm:px-6 max-w-5xl mx-auto text-center border-b-2 border-[#C99A2E]/40">
         <div className="relative z-10">
           <PageCrumbs />
           <span className="font-mono text-xs text-[#C99A2E] tracking-[0.35em] uppercase font-bold mb-3 mt-3 block">
@@ -25,7 +25,7 @@ export const ConcertCulturePage = () => {
         </div>
       </section>
 
-      <section className="py-14 sm:py-20 px-4 sm:px-6">
+      <section className="py-14 sm:py-20 px-[var(--gutter)] sm:px-6">
         <ConcertCultureRules />
 
         <div className="max-w-3xl mx-auto mt-12 sm:mt-16 bg-[#EFE2C0] paperTexture text-[#11100C] p-6 sm:p-10 border-2 border-[#11100C] shadow-[4px_4px_0px_#11100C]">
@@ -40,7 +40,7 @@ export const ConcertCulturePage = () => {
         </div>
       </section>
 
-      <section className="theme-footer py-12 sm:py-16 printNoise border-t-8 border-[#11100C] px-4 sm:px-6 text-center">
+      <section className="theme-footer py-12 sm:py-16 printNoise border-t-8 border-[#11100C] px-[var(--gutter)] sm:px-6 text-center">
         <span className="font-mono text-[10px] text-[#C99A2E] tracking-[0.3em] uppercase font-bold block mb-4">
           NEXT STEPS
         </span>

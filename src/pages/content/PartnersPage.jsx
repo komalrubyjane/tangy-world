@@ -20,7 +20,7 @@ export const PartnersPage = () => {
   return (
     <div className="min-h-screen bg-[#181614] text-[#E7D5A4] font-mono printNoise">
       <Navbar />
-      <main className="pt-20 md:pt-28 pb-10 md:pb-16 px-4 sm:px-6 max-w-5xl mx-auto">
+      <main className="pt-20 md:pt-28 pb-10 md:pb-16 px-[var(--gutter)] sm:px-6 max-w-5xl mx-auto">
         <p className="text-[10px] text-[#C99A2E] uppercase tracking-[0.25em] m-0">✦ The people behind the sessions</p>
         <h1 className="display text-4xl sm:text-6xl uppercase mt-2 mb-3">Partners &amp; Venues</h1>
         <p className="text-sm opacity-80 max-w-2xl m-0">The heritage homes, courtyards and brands that make Tangy Sessions possible.</p>

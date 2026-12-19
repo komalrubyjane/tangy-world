@@ -71,7 +71,10 @@
 
   /* Grid: 4 cols mobile / 8 tablet / 12 desktop */
   --grid-cols: 4;
-  --gutter: 16px;          /* page side margin */
+  /* Page side margin on phones: 20px, the margin Apple's own apps use on
+     6.1"+ iPhones (16px only on the narrowest phones, below). Page-level
+     wrappers use px-[var(--gutter)] so every section lines up with it. */
+  --gutter: 20px;
   --grid-gap: 16px;
   --max-width: 1320px;
   --section-pad: var(--space-xl);
@@ -84,6 +87,9 @@
 
   /* Fixed chrome: mobile bottom dock height incl. safe area */
   --dock-space: calc(84px + env(safe-area-inset-bottom));
+}
+@media (max-width: 359px) {
+  :root { --gutter: 16px; }
 }
 @media (min-width: 768px) {
   :root { --grid-cols: 8; --gutter: 32px; --grid-gap: 24px; --section-pad: 5.5rem; }
@@ -114,7 +120,7 @@
   --fs-small: 0.9375rem;                       /* card body, 15px */
   --fs-label: 0.6875rem;                       /* kickers, 11px */
   --ls-label: 0.08em;
-  --fs-meta: 0.65625rem;                       /* file nos., stamps, tags, 10.5px */
+  --fs-meta: 0.6875rem;                        /* file nos., stamps, tags, 11px (Apple minimum) */
   --ls-meta: 0.08em;
   --fs-btn: 0.8125rem;                         /* 13px */
   --ls-btn: 0.1em;
@@ -875,4 +881,18 @@ body[data-dock="off"] {
 @keyframes chipFade {
   0%, 92% { --chip-fade: 40px; }
   100% { --chip-fade: 0px; }
+}
+
+/* ---------------------------------------------------------------------------
+   Phone legibility floor. Apple's smallest text style (Caption 2) is 11pt;
+   the one-off micro sizes used for labels (text-[7px] … text-[10.5px]) are
+   raised to 11px on phones only. Tablet and desktop keep the original sizes.
+   Decorative text hidden from assistive tech (stamps, ornaments) keeps its
+   size, since it sits in fixed shapes. Unlayered, so it outranks the
+   Tailwind utility it adjusts.
+   --------------------------------------------------------------------------- */
+@media (max-width: 639px) {
+  :is(.text-\[7px\], .text-\[7\.5px\], .text-\[8px\], .text-\[8\.5px\], .text-\[9px\], .text-\[9\.5px\], .text-\[10px\], .text-\[10\.5px\]):not([aria-hidden="true"], [aria-hidden="true"] *) {
+    font-size: 11px;
+  }
 }

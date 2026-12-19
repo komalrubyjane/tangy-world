@@ -11,7 +11,7 @@ export const ContactPage = () => {
       <Navbar />
 
       {/* PAGE HERO */}
-      <section className="relative pt-20 sm:pt-32 pb-10 sm:pb-16 px-4 sm:px-6 max-w-5xl mx-auto text-center border-b-2 border-[#C99A2E]/40">
+      <section className="relative pt-20 sm:pt-32 pb-10 sm:pb-16 px-[var(--gutter)] sm:px-6 max-w-5xl mx-auto text-center border-b-2 border-[#C99A2E]/40">
 
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden select-none opacity-[0.04]">
           <span className="font-condensed text-[16vw] leading-none text-[#E7D5A4] font-bold uppercase">CONTACT</span>
@@ -32,7 +32,7 @@ export const ContactPage = () => {
       </section>
 
       {/* CONTACT INFO CARDS & LOCATION MAP */}
-      <section id="location" className="py-8 sm:py-12 max-w-5xl mx-auto px-4 sm:px-6">
+      <section id="location" className="py-8 sm:py-12 max-w-5xl mx-auto px-[var(--gutter)] sm:px-6">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 mb-10 sm:mb-14">
           {[
             {
@@ -91,7 +91,7 @@ export const ContactPage = () => {
       </section>
 
       {/* SOCIAL LINKS STRIP */}
-      <section id="instagram" className="bg-[#211915] t-quiet border-t-4 border-[#C99A2E]/30 py-10 sm:py-12 px-4 sm:px-6 text-center">
+      <section id="instagram" className="bg-[#211915] t-quiet border-t-4 border-[#C99A2E]/30 py-10 sm:py-12 px-[var(--gutter)] sm:px-6 text-center">
         <span className="font-mono text-[10px] text-[#C99A2E] tracking-[0.35em] uppercase font-bold block mb-4">
           FIND US ONLINE // INSTAGRAM &amp; MEDIA DISPATCHES
         </span>

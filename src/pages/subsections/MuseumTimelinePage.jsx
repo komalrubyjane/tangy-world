@@ -12,7 +12,7 @@ export const MuseumTimelinePage = () => {
     <div className="min-h-screen bg-[#181614] text-[#E7D5A4] font-mono selection:bg-[#C89D35] selection:text-[#11100C] overflow-x-hidden printNoise">
       <Navbar />
 
-      <section className="relative pt-20 sm:pt-32 pb-10 sm:pb-16 px-4 sm:px-6 max-w-6xl mx-auto text-center border-b-2 border-[#C99A2E]/40">
+      <section className="relative pt-20 sm:pt-32 pb-10 sm:pb-16 px-[var(--gutter)] sm:px-6 max-w-6xl mx-auto text-center border-b-2 border-[#C99A2E]/40">
         <div className="relative z-10">
           <PageCrumbs />
           <span className="font-mono text-[10px] sm:text-xs text-[#C99A2E] tracking-[0.35em] uppercase font-bold mb-3 mt-3 block">
@@ -27,7 +27,7 @@ export const MuseumTimelinePage = () => {
         </div>
       </section>
 
-      <section className="py-12 sm:py-20 max-w-5xl mx-auto px-4 sm:px-6">
+      <section className="py-12 sm:py-20 max-w-5xl mx-auto px-[var(--gutter)] sm:px-6">
         {museumTimeline.length === 0 && <p className="font-mono text-xs text-[#E7D5A4]/70 uppercase tracking-widest text-center border border-dashed border-[#C99A2E]/40 py-10 px-4">The timeline is being written — check back soon.</p>}
         {museumTimeline.length > 0 && <div className="relative border-l-2 border-[#C99A2E]/40 ml-3 sm:ml-6 pl-6 sm:pl-10 flex flex-col gap-8 sm:gap-12">
           {museumTimeline.map((m) => (
@@ -43,7 +43,7 @@ export const MuseumTimelinePage = () => {
         </div>}
       </section>
 
-      <section className="py-12 sm:py-16 bg-[#211915] printNoise border-t-8 border-[#11100C] px-4 sm:px-6 text-center">
+      <section className="py-12 sm:py-16 bg-[#211915] printNoise border-t-8 border-[#11100C] px-[var(--gutter)] sm:px-6 text-center">
         <span className="font-mono text-[10px] text-[#C99A2E] tracking-[0.3em] uppercase font-bold block mb-4">EXPLORE MORE OF THE ARCHIVE</span>
         <SectionNav section="Archive" />
       </section>

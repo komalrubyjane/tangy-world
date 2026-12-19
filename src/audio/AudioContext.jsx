@@ -7,7 +7,7 @@ const AudioContext = createContext(null);
 // below) — defined once at module scope rather than freshly inside the
 // component body, so every consumer's `useAudio().playSFX` is the SAME
 // function reference forever, not a new one on every AudioProvider render.
-// Several components elsewhere (CurtainOverlay, TangySpaceIntro) put
+// Several components elsewhere (TangySpaceIntro) put
 // `playSFX` directly in a useEffect dependency array; an unstable
 // reference there would re-run — and restart — those effects on every
 // unrelated re-render, which is exactly the kind of thing that can leave a

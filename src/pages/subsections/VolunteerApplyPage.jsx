@@ -86,7 +86,7 @@ export const VolunteerApplyPage = () => {
     <div className="min-h-screen bg-[#465667] text-[#E7D5A4] font-mono selection:bg-[#EFE2C0] selection:text-[#315B66] overflow-x-hidden pt-16 pb-20 printNoise">
       <Navbar />
 
-      <main className="w-full max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
+      <main className="w-full max-w-3xl mx-auto px-[var(--gutter)] sm:px-6 lg:px-8 pt-10">
         <PageCrumbs className="[&_ol]:justify-start" label="Volunteer Application" />
 
         <div className="mt-6 mb-8 text-left">
