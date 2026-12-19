@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, useMemo } from 'react';
+import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { useNavigate, Link, Navigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Navbar } from '../components/layout/Navbar';
@@ -127,6 +127,23 @@ export const ProfilePage = () => {
   const [saved, setSaved] = useState(null);
   const [savedError, setSavedError] = useState('');
   const [editing, setEditing] = useState(false);
+  // "Complete profile" (top banner) opens the edit form, which lives in the
+  // Account section further down: bring it into view and focus the first
+  // missing field, or the tap looks like it did nothing.
+  const detailsRef = useRef(null);
+  const [focusField, setFocusField] = useState(null);
+  useEffect(() => {
+    if (!editing || !focusField) return undefined;
+    const frame = requestAnimationFrame(() => {
+      const card = detailsRef.current;
+      if (!card) return;
+      const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      card.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'center' });
+      card.querySelector(`input[name="${focusField}"]`)?.focus({ preventScroll: true });
+      setFocusField(null);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [editing, focusField]);
   const [editForm, setEditForm] = useState(null);
   const [saving, setSaving] = useState(false);
   const [saveMsg, setSaveMsg] = useState(null);
@@ -263,7 +280,7 @@ export const ProfilePage = () => {
           {missing.length > 0 && (
             <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border border-dashed border-[#C99A2E]/60 p-3 text-[11px]">
               <span>Add {missing.join(' and ')} so the door team can find your booking quickly.</span>
-              <button type="button" onClick={startEdit} className="min-h-[44px] px-3 border border-[#C99A2E] text-[#C99A2E] text-[10px] font-bold uppercase tracking-widest hover:bg-[#C99A2E] hover:text-[#11100C]">Complete profile</button>
+              <button type="button" onClick={() => { startEdit(); setFocusField(user.full_name ? 'phone' : 'fullName'); }} className="min-h-[44px] px-3 border border-[#C99A2E] text-[#C99A2E] text-[10px] font-bold uppercase tracking-widest hover:bg-[#C99A2E] hover:text-[#11100C]">Complete profile</button>
             </div>
           )}
         </Section>
@@ -387,7 +404,7 @@ export const ProfilePage = () => {
         {/* ACCOUNT SETTINGS */}
         <Section title="Account" delay={0.3}>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            <div className="bg-[#EFE2C0] paperTexture text-[#11100C] border-2 border-[#11100C] p-5 shadow-[4px_4px_0px_#11100C]">
+            <div ref={detailsRef} className="scroll-mt-24 bg-[#EFE2C0] paperTexture text-[#11100C] border-2 border-[#11100C] p-5 shadow-[4px_4px_0px_#11100C]">
               <h3 className="font-condensed text-base font-bold uppercase mb-3 mt-0">Your details</h3>
               {!editing ? (
                 <>
@@ -405,11 +422,11 @@ export const ProfilePage = () => {
                 <form onSubmit={saveEdit} className="flex flex-col gap-3 text-xs">
                   <label className="block">
                     <span className="block text-[10px] font-bold uppercase mb-1">Full name</span>
-                    <input required maxLength={120} autoComplete="name" value={editForm.fullName} onChange={(e) => setEditForm({ ...editForm, fullName: e.target.value })} className="w-full p-2.5 bg-[#F5E9C9] border-2 border-[#11100C] outline-none focus:border-[#B94717]" />
+                    <input name="fullName" required maxLength={120} autoComplete="name" value={editForm.fullName} onChange={(e) => setEditForm({ ...editForm, fullName: e.target.value })} className="w-full p-2.5 bg-[#F5E9C9] border-2 border-[#11100C] outline-none focus:border-[#B94717]" />
                   </label>
                   <label className="block">
                     <span className="block text-[10px] font-bold uppercase mb-1">Phone</span>
-                    <input type="tel" inputMode="tel" autoComplete="tel" value={editForm.phone} onChange={(e) => setEditForm({ ...editForm, phone: e.target.value })} className="w-full p-2.5 bg-[#F5E9C9] border-2 border-[#11100C] outline-none focus:border-[#B94717]" />
+                    <input name="phone" type="tel" inputMode="tel" autoComplete="tel" value={editForm.phone} onChange={(e) => setEditForm({ ...editForm, phone: e.target.value })} className="w-full p-2.5 bg-[#F5E9C9] border-2 border-[#11100C] outline-none focus:border-[#B94717]" />
                   </label>
                   <div className="flex gap-2">
                     <button type="submit" disabled={saving} className="flex-1 min-h-[44px] bg-[#181614] text-[#E7D5A4] hover:bg-[#B5532A] disabled:opacity-60 font-bold uppercase text-[10px] tracking-widest border-2 border-[#11100C]">{saving ? 'SAVING…' : 'SAVE'}</button>

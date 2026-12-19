@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import gsap from 'gsap';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
+import { getCtaText } from './announcementCta';
 
 // The performer "character" that used to slide in beside this notice (and
 // sway on an infinite loop) was removed per the Sep 2026 visual feedback —
@@ -10,19 +11,6 @@ import { useReducedMotion } from '../../hooks/useReducedMotion';
 // The `character` prop is still accepted (AnnouncementsSection sets it) but
 // no longer rendered.
 
-const CATEGORY_CTA = {
-  SESSION: 'VIEW SESSION',
-  ARTIST: 'VIEW DETAILS',
-  TICKET: 'GET TICKETS',
-  ARCHIVE: 'EXPLORE ARCHIVE',
-  CULTURE: 'LEARN MORE',
-  GENERAL: 'VIEW MORE',
-};
-
-function getCtaText(announcement) {
-  if (!announcement) return 'VIEW MORE';
-  return announcement.cta || CATEGORY_CTA[announcement.category] || 'VIEW MORE';
-}
 
 const MIN_VISIBLE_MS = 1200;
 

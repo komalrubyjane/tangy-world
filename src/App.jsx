@@ -131,8 +131,6 @@ const AIAssistantPage = lazy(() => import('./pages/AIAssistantPage').then((m) =>
 import { TangyAssistantLauncher } from './components/ai/TangyAssistantLauncher';
 
 // Announcement character overlay (admin-authored, publicly triggered)
-import { AnnouncementCharacterOverlay } from './components/announcements/AnnouncementCharacterOverlay';
-import { useAnnouncementTrigger } from './hooks/useAnnouncementTrigger';
 import { usePageMeta } from './hooks/usePageMeta';
 
 // New dedicated subsection pages (reuse existing section components/content)
@@ -307,20 +305,8 @@ function RouteFallback() {
 }
 
 // Operational tools (admin console, check-in terminal, demo admin) never get
-// the public assistant or announcement overlay.
+// the public assistant.
 const OPERATIONAL_PREFIXES = ['/admin-portal', '/admin', '/check-in', '/demo-admin'];
-const PORTAL_PREFIXES = [
-  '/sponsor/dashboard', '/vendor/dashboard', '/venue/dashboard', '/volunteer/dashboard', '/crew/dashboard', '/dashboard',
-];
-// The artist workspace is handled by isArtistWorkspace() (portalNav.js).
-const PORTAL_PAGES = [];
-// A session's own page is also its checkout: no marketing pop-up over the
-// booking form (the /sessions/<section> pages keep it).
-const SESSION_SECTIONS = new Set(['upcoming', 'concert-culture', 'calendar', 'waitlist', 'archive']);
-const isSessionBookingPage = (pathname) => {
-  const m = pathname.match(/^\/sessions\/([^/]+)\/?$/);
-  return Boolean(m && !SESSION_SECTIONS.has(m[1]));
-};
 
 // /admin/<anything>?q#h → /admin-portal/<anything>?q#h (the /admin/preview/*
 // inspectors are declared as their own, more specific routes).
@@ -347,10 +333,6 @@ function GlobalOverlays() {
   const { pathname } = useLocation();
   const operational = OPERATIONAL_PREFIXES.some((p) => pathname === p || pathname.startsWith(`${p}/`));
   const workspace = isArtistWorkspace(pathname);
-  // Portals are working screens too: no marketing pop-up over their content.
-  const portal = PORTAL_PAGES.includes(pathname) || PORTAL_PREFIXES.some((p) => pathname === p || pathname.startsWith(`${p}/`));
-  const booking = isSessionBookingPage(pathname);
-  const { announcement, show, dismiss } = useAnnouncementTrigger({ suppressed: operational || portal || workspace || booking });
   const devStrip = (import.meta.env.DEV && __TANGY_DEV_TOOLS__) ? <Suspense fallback={null}><DevPortalStrip /></Suspense> : null;
   if (operational) return <GlobalDock />;
   // The artist workspace keeps the local dev strip, but no assistant or pop-ups.
@@ -360,16 +342,8 @@ function GlobalOverlays() {
       <GlobalDock />
       {devStrip}
       <TangyAssistantLauncher />
-      <AnnouncementCharacterOverlay
-        announcement={announcement}
-        character={announcement?.character}
-        position="bottom-left"
-        duration={6000}
-        // Suppression only prevents a new pick; one already open (e.g. from a
-        // public sign-in page) must not follow the user into their portal.
-        isOpen={show && !portal && !booking}
-        onClose={dismiss}
-      />
+      {/* Announcements live in the header envelope (AnnouncementInbox), not
+          a pop-up over the page. */}
     </>
   );
 }

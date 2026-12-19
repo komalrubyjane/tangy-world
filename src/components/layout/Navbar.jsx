@@ -6,6 +6,7 @@ import { useLenis } from './LenisProvider';
 import { HOME_CHAPTERS } from '../../data/homeChapters';
 import { NAV_SECTIONS, sectionFor } from '../../config/siteNav';
 import { LAUNCH_MODE } from '../../config/launch';
+import { AnnouncementInbox } from '../announcements/AnnouncementInbox';
 
 export const Navbar = () => {
   const navigate = useNavigate();
@@ -92,9 +93,18 @@ export const Navbar = () => {
       <Link
         to="/"
         onClick={onLinkClick}
-        className="flex items-center gap-2 group"
+        aria-label="Tangy Sessions, home"
+        className="flex items-center gap-2.5 group"
       >
-        <span className="font-display text-base md:text-lg leading-none tracking-[0.04em] text-[#EFE2C0] group-hover:text-[#C89D35] transition-colors uppercase">
+        <img
+          src="/brand/tangy-logo-header.png"
+          alt=""
+          width="36"
+          height="36"
+          decoding="async"
+          className="w-9 h-9 shrink-0 select-none transition-transform duration-300 group-hover:-rotate-6"
+        />
+        <span className="hidden sm:inline font-display text-base md:text-lg leading-none tracking-[0.04em] text-[#EFE2C0] group-hover:text-[#C89D35] transition-colors uppercase">
           TANGY SESSIONS
         </span>
       </Link>
@@ -188,6 +198,8 @@ export const Navbar = () => {
             ADMIN PORTAL
           </button>
         )}
+
+        <AnnouncementInbox />
 
         <div className="xl:hidden">
           <button

@@ -24,7 +24,7 @@ function markSeen(id) {
   }
 }
 
-function isActive(announcement, now) {
+export function isActive(announcement, now) {
   const publishAt = announcement.publishAt ? new Date(announcement.publishAt).getTime() : 0;
   const expireAt = announcement.expireAt ? new Date(announcement.expireAt).getTime() : null;
   if (Number.isNaN(publishAt) || publishAt > now) return false;

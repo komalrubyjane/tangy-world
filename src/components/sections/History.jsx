@@ -253,7 +253,11 @@ export const History = () => {
       {/* CONTINUOUS VERTICAL MICROPHONE CABLE TIMELINE */}
       <div className="relative w-full">
         
-        <div className="absolute top-0 bottom-0 left-6 md:left-1/2 -translate-x-1/2 w-[3px] bg-[linear-gradient(180deg,#B9471B_0%,#C99A2E_50%,#5A120D_100%)] z-10 shadow-[0_0_15px_rgba(201,154,46,0.3)] pointer-events-none" />
+        {/* The cable runs through the centre of every era's ✦ dot: the dots are
+            centred in full-width blocks with symmetric padding at every size,
+            so the line is centred the same way (it used to sit 24px from the
+            left below md, missing the dots on phones). */}
+        <div data-timeline-line className="absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-[3px] bg-[linear-gradient(180deg,#B9471B_0%,#C99A2E_50%,#5A120D_100%)] z-10 shadow-[0_0_15px_rgba(201,154,46,0.3)] pointer-events-none" />
 
         {/* ERA BLOCKS */}
         {CHRONOLOGY_DATA.map((era, index) => (
@@ -281,6 +285,7 @@ export const History = () => {
             <div className="relative z-20 w-full max-w-[1100px] flex flex-col items-center">
               
               <div 
+                data-timeline-dot
                 className="w-8 h-8 rounded-full border-2 border-[#11100C] mb-8 flex items-center justify-center shadow-xl font-mono text-[10px] font-bold z-30"
                 style={{ backgroundColor: era.accent, color: '#EFE2C0' }}
               >
