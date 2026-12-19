@@ -286,7 +286,7 @@ export const gallery = [
 export const founders = [
   {
     id: 1,
-    role: "Founder & Creator",
+    role: "Co-Founder & Creator",
     name: "Arjuna",
     image: "/media/arjun.png",
     bio: "Born from an obsession with underground sound and ancient spaces. Tangy Sessions exists because Arjuna refused to let music stay ordinary."

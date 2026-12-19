@@ -69,7 +69,7 @@ export const Founders = () => {
     {
       id: "001-A",
       name: "ARJUNA",
-      role: "FOUNDER & CREATOR",
+      role: "CO-FOUNDER & CREATOR",
       year: "EST. 2026",
       image: "/media/arjun.png",
       quote: "Born from an obsession with underground sound and ancient spaces. Tangy Sessions exists because we refused to let music stay ordinary.",
