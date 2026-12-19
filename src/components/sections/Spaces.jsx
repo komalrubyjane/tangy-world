@@ -1,3 +1,4 @@
+import { useRef } from 'react';
 import { useGSAPContext } from '../../hooks/useGSAPContext';
 import gsap from 'gsap';
 
@@ -38,20 +39,40 @@ const VENUES = [
 ];
 
 export const Spaces = () => {
+  const mobileRef = useRef(null);
   const sectionRef = useGSAPContext((ctx) => {
     const isMobile = typeof window !== 'undefined' && window.innerWidth < 1024;
     if (isMobile) {
-      // Simple fade-in on mobile, no pinning
-      gsap.from('.venue-mobile-card', {
-        opacity: 0,
-        y: 50,
-        stagger: 0.15,
-        duration: 0.7,
-        ease: 'power2.out',
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top 78%',
-          toggleActions: 'play none none none'
+      // Phones/tablets: the cards live in #spaces-mobile, outside this
+      // context's scope (the hidden desktop section), so they are looked up
+      // from that section directly; selector strings here would match
+      // nothing. No pinning on touch screens (it fights the URL bar and
+      // native scrolling): each card animates as it arrives, its photograph
+      // drifts with the scroll, and its labels stamp in.
+      const mobile = mobileRef.current;
+      if (!mobile || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const heading = mobile.querySelector('h2');
+      if (heading) {
+        gsap.from(heading, { opacity: 0, y: 30, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: heading, start: 'top 85%' } });
+      }
+      gsap.utils.toArray(mobile.querySelectorAll('.venue-mobile-card')).forEach((card, i) => {
+        gsap.from(card, {
+          opacity: 0, y: 56, rotation: i % 2 ? 1.5 : -1.5, duration: 0.8, ease: 'power3.out',
+          scrollTrigger: { trigger: card, start: 'top 88%' }
+        });
+        const img = card.querySelector('img');
+        if (img) {
+          gsap.fromTo(img, { scale: 1.18, yPercent: -6 }, {
+            scale: 1.05, yPercent: 6, ease: 'none',
+            scrollTrigger: { trigger: card, start: 'top bottom', end: 'bottom top', scrub: 0.4 }
+          });
+        }
+        const labels = card.querySelectorAll('[data-venue-label]');
+        if (labels.length) {
+          gsap.from(labels, {
+            opacity: 0, scale: 1.6, rotation: -6, duration: 0.45, ease: 'back.out(2)', stagger: 0.12,
+            scrollTrigger: { trigger: card, start: 'top 80%' }
+          });
         }
       });
       return;
@@ -130,7 +151,7 @@ export const Spaces = () => {
       </section>
 
       {/* MOBILE: Static Venue Cards Stack */}
-      <section id="spaces-mobile" className="relative w-full bg-[#181614] printNoise text-[#E7D5A4] py-16 px-4 border-t-8 border-[#5A120D] lg:hidden">
+      <section ref={mobileRef} id="spaces-mobile" className="relative w-full bg-[#181614] printNoise text-[#E7D5A4] py-16 px-4 border-t-8 border-[#5A120D] lg:hidden">
 
         <div className="relative z-10 text-center mb-10">
           <span className="font-mono text-[10px] text-[#C99A2E] tracking-[0.35em] font-bold uppercase block mb-2">
@@ -152,10 +173,10 @@ export const Spaces = () => {
                   alt={venue.name}
                   className="w-full h-full object-cover filter grayscale sepia-[0.3] contrast-125"
                 />
-                <div className="absolute top-2 left-2 bg-[#B5532A] text-[#E7D5A4] font-mono text-[10px] px-2 py-0.5 font-bold uppercase">
+                <div data-venue-label className="absolute top-2 left-2 bg-[#B5532A] text-[#E7D5A4] font-mono text-[10px] px-2 py-0.5 font-bold uppercase">
                   {venue.type}
                 </div>
-                <div className="absolute bottom-2 right-2 bg-[#181614] text-[#E7D5A4] font-mono text-[10px] px-2 py-0.5 font-bold">
+                <div data-venue-label className="absolute bottom-2 right-2 bg-[#181614] text-[#E7D5A4] font-mono text-[10px] px-2 py-0.5 font-bold">
                   {venue.sessions}
                 </div>
               </div>

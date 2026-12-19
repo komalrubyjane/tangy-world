@@ -692,6 +692,13 @@ body[data-dock="off"] {
   .museum-modal > * { margin: auto; }
 
   /* ── Floating Tangy Assistant panel ──────────────────────────────── */
+  /* Assistant launcher: slides off the right edge while reading on phones
+     (TangyAssistantLauncher sets data-tucked), back on scroll up. */
+  .assistant-launcher {
+    transition: background-color 0.2s, color 0.2s, transform 0.35s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0.25s;
+  }
+  .assistant-launcher[data-tucked] { transform: translateX(calc(100% + 1.5rem)); opacity: 0; pointer-events: none; }
+  @media (prefers-reduced-motion: reduce) { .assistant-launcher { transition: background-color 0.2s, color 0.2s; } }
   /* Desktop/tablet: a 380px card above the launcher, never taller than the
      space between the header and the launcher. Phones and short landscape
      screens: a sheet between the site header (61px) and the bottom edge, so
@@ -817,15 +824,29 @@ body[data-dock="off"] {
   to { transform: translateY(-28px); }
 }
 
-/* Phones / touch: less movement, faster reveals, no continuous motion. */
+/* Phones / touch: faster reveals and the same scroll-linked drift at about
+   half the travel (a phone screen is a third of a desktop's height, so the
+   desktop distances read as jumpy). Reduced motion still turns all of it off
+   below. */
 @media (max-width: 767px), (pointer: coarse) {
   .reveal { transition-duration: 0.5s, 0.55s; transition-delay: calc(var(--d, 0) * 70ms); }
   .reveal:not(.is-visible) { transform: translateY(14px); }
   .reveal-paper { transition-duration: 0.55s, 0.6s; }
   .reveal-paper:not(.is-visible) { transform: translateY(18px) rotate(var(--rest-rot, 0deg)); }
   .reveal-type > .rt { transition-duration: 0.6s; transition-delay: calc(var(--d, 1) * 70ms); }
-  .drift-soft, .drift-img, .filmGrain.in-view::before { animation: none !important; }
-  .drift-img { transform: scale(1.02); }
+  @supports (animation-timeline: view()) {
+    .drift-soft { animation-name: driftSoftPhone; }
+    .drift-img { animation-name: driftImgPhone; }
+  }
+  .filmGrain.in-view::before { animation-duration: 1.2s; }
+}
+@keyframes driftImgPhone {
+  from { transform: translateY(7px) scale(1.06); }
+  to { transform: translateY(-7px) scale(1.06); }
+}
+@keyframes driftSoftPhone {
+  from { transform: translateY(14px); }
+  to { transform: translateY(-14px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -836,4 +857,22 @@ body[data-dock="off"] {
   .reveal-paper, .reveal-stamp { transform: rotate(var(--rest-rot, 0deg)); }
   .filmGrain.in-view::before, .drift-soft, .drift-img { animation: none; }
   .paperLift, .photoFrame, .contactSheet ol > li { transition: none !important; }
+}
+
+/* Sideways chip rows (archive filters, session tags, blog tags): the right
+   edge fades while there is more to swipe to, and the fade goes at the end.
+   Driven by the row's own scroll position, so rows that fit get no fade;
+   browsers without scroll-driven animations show the row as before. */
+@property --chip-fade { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@supports (animation-timeline: scroll()) {
+  .chip-row {
+    animation: chipFade linear both;
+    animation-timeline: scroll(self inline);
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - var(--chip-fade)), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - var(--chip-fade)), transparent);
+  }
+}
+@keyframes chipFade {
+  0%, 92% { --chip-fade: 40px; }
+  100% { --chip-fade: 0px; }
 }

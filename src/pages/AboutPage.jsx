@@ -39,17 +39,17 @@ export const AboutPage = () => {
       </section>
 
       {/* TANGY NUMBERS STRIP */}
-      <section className="bg-[#EFE2C0] paperTexture border-y-4 border-[#11100C] py-5 sm:py-7 px-4 overflow-x-auto">
-        <div className="flex gap-6 sm:gap-0 sm:grid sm:grid-cols-4 max-w-5xl mx-auto text-center min-w-max sm:min-w-0">
+      <section className="bg-[#EFE2C0] paperTexture border-y-4 border-[#11100C] py-5 sm:py-7 px-4">
+        <div className="grid grid-cols-2 gap-y-5 sm:gap-y-0 sm:grid-cols-4 max-w-5xl mx-auto text-center">
           {[
             { num: '2016', label: 'FOUNDED' },
             { num: '32+', label: 'SESSIONS HOSTED' },
             { num: '3', label: 'HERITAGE VENUES' },
             { num: '12K+', label: 'MUSIC LOVERS REACHED' }
           ].map((stat, i) => (
-            <div key={i} className="text-center px-5 sm:border-r last:border-0 border-[#11100C]/20">
+            <div key={i} className="text-center px-2 sm:px-5 sm:border-r last:border-0 border-[#11100C]/20">
               <div className="display text-3xl sm:text-5xl text-[#11100C] leading-none">{stat.num}</div>
-              <div className="font-mono text-[10px] sm:text-[10px] text-[#11100C]/60 tracking-[0.25em] uppercase mt-1">{stat.label}</div>
+              <div className="font-mono text-[10px] sm:text-[10px] text-[#11100C]/60 tracking-[0.18em] sm:tracking-[0.25em] uppercase mt-1">{stat.label}</div>
             </div>
           ))}
         </div>

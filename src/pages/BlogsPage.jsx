@@ -39,7 +39,7 @@ export const BlogsPage = () => {
         <SectionNav className="mt-6" />
 
         {/* CATEGORY FILTERS (the posts' tags) */}
-        {tags.length > 1 && <div id="stories" className="flex gap-2 sm:gap-3 mt-6 sm:mt-8 overflow-x-auto pb-1 sm:justify-center sm:flex-wrap scrollbar-none">
+        {tags.length > 1 && <div id="stories" className="chip-row flex gap-2 sm:gap-3 mt-6 sm:mt-8 overflow-x-auto pb-1 sm:justify-center sm:flex-wrap scrollbar-none">
           {tags.map((cat) => (
             <button
               key={cat}

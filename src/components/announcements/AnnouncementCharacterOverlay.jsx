@@ -146,13 +146,21 @@ export const AnnouncementCharacterOverlay = ({
         .to(ctaRef.current, { opacity: 1, y: 0, duration: 0.3, ease: 'power2.out' }, '-=0.1');
     }
 
-    dismissTimerRef.current = setTimeout(() => {
-      setPhase((p) => (p === 'closed' ? p : 'exiting'));
-    }, Math.max(duration, MIN_VISIBLE_MS));
-
-    return () => clearTimeout(dismissTimerRef.current);
+    return undefined;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [phase]);
+
+  // Auto-dismiss, timed from when the notice is fully open. (It used to be
+  // started by the entrance effect above, whose cleanup — run as soon as the
+  // phase moved from 'entering' to 'open' — cleared it, so the notice never
+  // folded away on its own.)
+  useEffect(() => {
+    if (phase !== 'open') return undefined;
+    dismissTimerRef.current = setTimeout(() => {
+      setPhase((p) => (p === 'open' ? 'exiting' : p));
+    }, Math.max(duration, MIN_VISIBLE_MS));
+    return () => clearTimeout(dismissTimerRef.current);
+  }, [phase, duration]);
 
   // Exit animation.
   useEffect(() => {
@@ -221,14 +229,14 @@ export const AnnouncementCharacterOverlay = ({
 
   return (
     <div
-      className={`fixed z-[500] top-[calc(4.5rem+env(safe-area-inset-top))] md:top-auto ${bottomOffsetClass} ${
-        isRight ? 'right-3 md:right-8' : 'left-3 md:left-8'
-      } flex ${isRight ? 'flex-row-reverse' : 'flex-row'} items-start md:items-end gap-2 md:gap-4 pointer-events-none max-w-[min(26rem,calc(100vw-1.5rem))]`}
+      className={`fixed z-[500] top-[calc(4.5rem+env(safe-area-inset-top))] md:top-auto ${bottomOffsetClass} left-3 right-3 ${
+        isRight ? 'md:left-auto md:right-8' : 'md:right-auto md:left-8'
+      } flex ${isRight ? 'flex-row-reverse' : 'flex-row'} items-start md:items-end gap-2 md:gap-4 pointer-events-none md:max-w-[min(26rem,calc(100vw-1.5rem))]`}
     >
       <div
         ref={paperRef}
         style={{ transformOrigin: isRight ? 'bottom right' : 'bottom left' }}
-        className="pointer-events-auto relative w-[clamp(220px,70vw,300px)] bg-[#EFE2C0] text-[#181614] border border-[#181614] shadow-[4px_4px_0_rgba(24,22,20,0.6)] p-4"
+        className="pointer-events-auto relative w-full md:w-[clamp(220px,70vw,300px)] bg-[#EFE2C0] text-[#181614] border border-[#181614] shadow-[4px_4px_0_rgba(24,22,20,0.6)] p-3 md:p-4"
       >
         <button
           onClick={handleManualClose}

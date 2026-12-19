@@ -24,7 +24,7 @@ export function useArchiveParams() {
 export const FilterGroup = ({ label, name, options, value, onChange }) => (
   <fieldset className="border-0 m-0 p-0 min-w-0">
     <legend className="font-mono text-[10px] text-[#C99A2E] tracking-[0.3em] uppercase font-bold mb-2">{label}</legend>
-    <div className="flex gap-2 overflow-x-auto pb-1 scrollbar-none" data-filter={name}>
+    <div className="chip-row flex gap-2 overflow-x-auto pb-1 scrollbar-none" data-filter={name}>
       {[['', 'All'], ...options.map((o) => (Array.isArray(o) ? o : [o, o]))].map(([v, text]) => (
         <button
           key={v || 'all'}

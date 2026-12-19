@@ -92,17 +92,17 @@ export const InnerCirclePage = () => {
       </section>
 
       {/* WHY JOIN — Stats Banner */}
-      <section className="bg-[#4A171D] textileTexture border-y-4 border-[#11100C] py-6 sm:py-8 px-4 overflow-x-auto">
-        <div className="flex gap-6 sm:gap-0 sm:grid sm:grid-cols-4 max-w-5xl mx-auto text-center min-w-max sm:min-w-0">
+      <section className="bg-[#4A171D] textileTexture border-y-4 border-[#11100C] py-6 sm:py-8 px-4">
+        <div className="grid grid-cols-2 gap-y-5 sm:gap-y-0 sm:grid-cols-4 max-w-5xl mx-auto text-center">
           {[
             { num: '2,400+', label: 'INNER CIRCLE MEMBERS' },
             { num: '6', label: 'SESSIONS PER YEAR' },
             { num: '48H', label: 'EARLY TICKET ACCESS' },
             { num: '100%', label: 'SOLD OUT RATE' }
           ].map((stat, i) => (
-            <div key={i} className="text-center px-4 sm:border-r last:border-0 border-[#11100C]/40">
+            <div key={i} className="text-center px-2 sm:px-4 sm:border-r last:border-0 border-[#11100C]/40">
               <div className="display text-3xl sm:text-5xl text-[#E3D4AC] leading-none">{stat.num}</div>
-              <div className="font-mono text-[10px] sm:text-[10px] text-[#E3D4AC]/80 tracking-[0.25em] uppercase mt-1">{stat.label}</div>
+              <div className="font-mono text-[10px] sm:text-[10px] text-[#E3D4AC]/80 tracking-[0.18em] sm:tracking-[0.25em] uppercase mt-1">{stat.label}</div>
             </div>
           ))}
         </div>

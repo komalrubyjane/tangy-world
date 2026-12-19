@@ -1,4 +1,4 @@
-import { useRef, useEffect } from 'react';
+import { useEffect } from 'react';
 import { useGSAPContext } from '../../hooks/useGSAPContext';
 import gsap from 'gsap';
 import { useAudio } from '../../audio/AudioContext';
@@ -11,9 +11,9 @@ import { RangoliDecoration, LotusStamp, PatternBackground, RetroGrain } from '..
 
 export const Founders = () => {
   const { playSFX } = useAudio();
-  const sectionRef = useRef(null);
-
-  useGSAPContext((ctx) => {
+  // The hook's ref must be the one on the section: it only runs (and scopes
+  // its selectors) when that ref is attached.
+  const sectionRef = useGSAPContext((ctx) => {
     const tl = gsap.timeline({
       scrollTrigger: {
         trigger: sectionRef.current,
@@ -47,7 +47,7 @@ export const Founders = () => {
       { scale: 1, opacity: 0.95, rotation: 6, duration: 0.4, ease: 'bounce.out', onStart: () => playSFX('ticketClick') }, 0.9
     );
 
-  }, sectionRef);
+  }, []);
 
   // Desktop Mouse Parallax (Paper Depth Movement)
   useEffect(() => {
