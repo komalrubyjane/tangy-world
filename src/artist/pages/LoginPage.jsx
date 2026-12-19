@@ -66,7 +66,7 @@ export const LoginPage = () => {
           </div>
 
           <div className="font-mono text-[10px] text-[#ecdcaf]/60 uppercase border-t border-[#ecdcaf]/15 pt-3">
-            TANGY SESSIONS // EST. 2016 // BANSILAL STEPWELL
+            TANGY SESSIONS // EST. 2026 // BANSILAL STEPWELL
           </div>
         </div>
 

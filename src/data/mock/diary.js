@@ -17,7 +17,7 @@ export const diaryStories = [
     id: 'story-3',
     title: 'Field Notes from the Archive Desk',
     date: '2026-06-02',
-    excerpt: 'Digitizing a decade of contact sheets, one negative at a time.',
+    excerpt: 'Digitizing our contact sheets, one negative at a time.',
     image: '/media/gallery/tangy5.jpg',
   },
 ];

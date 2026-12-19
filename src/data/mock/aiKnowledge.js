@@ -230,7 +230,7 @@ const KNOWLEDGE = [
     id: 'about-general',
     category: 'about',
     question: 'What is Tangy?',
-    answer: 'Tangy Sessions is a Hyderabad-based live music and heritage platform, founded in 2016, staging unamplified performances in historic spaces across the city.',
+    answer: 'Tangy Sessions is a Hyderabad-based live music and heritage platform, founded in 2026, staging unamplified performances in historic spaces across the city.',
     cta: { label: 'FULL STORY', to: '/about/full-story' },
     keywords: ['what is tangy', 'about', 'who are you', 'tell me about tangy'],
   },

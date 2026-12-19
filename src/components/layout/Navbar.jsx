@@ -234,7 +234,7 @@ export const Navbar = () => {
         <div className="t-container md:max-w-[44rem] py-6 pb-[calc(2rem+env(safe-area-inset-bottom))]">
           <div className="index-item flex flex-wrap justify-between items-center gap-x-4 gap-y-1 archiveMetadata text-[#EFE2C0]/60 pb-3 border-b-[3px] border-double border-[#EFE2C0]/25" style={{ '--i': 0 }}>
             <span>Archive index</span>
-            <span>Hyderabad · Est. 2016</span>
+            <span>Hyderabad · Est. 2026</span>
           </div>
 
           <ol className="list-none m-0 p-0">

@@ -316,7 +316,7 @@ export const TangyDiary = () => {
                 background:'repeating-linear-gradient(0deg,rgba(166,136,83,0.6) 0 2px,transparent 2px 8px)' }}/>
               <div className="font-mono text-[8.5px] md:text-[9.5px] tracking-[0.18em] text-[#A68853] opacity-90 whitespace-nowrap select-none"
                 style={{ position:'absolute', left:'50%', top:'50%', transform:'translate(-50%,-50%) rotate(90deg)' }}>
-                TANGY DIARY · VOL. I · 2016–2026
+                TANGY DIARY · VOL. I · 2026
               </div>
             </div>
 
@@ -364,7 +364,7 @@ export const TangyDiary = () => {
                       TANGY<br/>DIARY
                     </div>
                     <div className="font-mono text-[9px] tracking-[0.38em] text-[#EADFC5]/72 mt-2 uppercase">Field Notes</div>
-                    <div className="font-serif italic text-[11px] text-[#EADFC5]/50 mt-1">Hyderabad · Since 2016</div>
+                    <div className="font-serif italic text-[11px] text-[#EADFC5]/50 mt-1">Hyderabad · Since 2026</div>
                     <svg className="w-5 h-5 mx-auto mt-2 opacity-45 text-[#A68853]"><use href="#sym-compass"/></svg>
                   </div>
                 </div>
@@ -375,7 +375,7 @@ export const TangyDiary = () => {
                   <div className="font-serif italic text-lg">Field Journal</div>
                   <div className="font-mono text-[8px] tracking-[0.1em] uppercase text-[#5A4032] mt-1.5"
                     style={{ border:'1px dashed rgba(166,136,83,0.55)', padding:'3px 8px' }}>
-                    Vol. I · 2016 — 2026
+                    Vol. I · 2026
                   </div>
                   <div className="mt-3" style={{ border:'1px dashed rgba(166,136,83,0.48)', padding:8, maxWidth:140 }}>
                     <div className="font-serif italic text-[10px] text-[#5A4032]">

@@ -10,7 +10,7 @@ export const Footer = () => {
   return (
     <footer className="relative w-full theme-footer border-t-[3px] border-double border-[#EFE2C0]/20 pt-12 md:pt-24 pb-[calc(var(--dock-space)+2rem)]">
       <div className="t-container">
-        <p className="t-label text-[#C89D35] m-0">Hyderabad / India // Est. 2016</p>
+        <p className="t-label text-[#C89D35] m-0">Hyderabad / India // Est. 2026</p>
         <h2 className="font-display uppercase text-[#EFE2C0] leading-[0.85] mt-4 mb-0" style={{ fontSize: 'clamp(2.25rem, 10vw, 10rem)' }}>
           Tangy Sessions
         </h2>
@@ -42,7 +42,7 @@ export const Footer = () => {
           <div className="col-span-4 md:col-span-4 lg:col-span-4">
             <p className="t-meta text-[#C89D35] m-0 mb-4">Contact & credits</p>
             <ul className="list-none m-0 p-0 flex flex-col gap-y-1 md:gap-2 font-mono text-xs uppercase tracking-[0.14em] text-[#EFE2C0]/85">
-              <li>Archive 2016 — 2026</li>
+              <li>Archive 2026</li>
               <li><a href="mailto:hello@tangysessions.com" className="inline-flex items-center min-h-11 md:min-h-0 hover:text-[#C89D35] normal-case tracking-[0.06em]">hello@tangysessions.com</a></li>
               <li>Hyderabad, Telangana</li>
             </ul>
@@ -50,7 +50,7 @@ export const Footer = () => {
         </div>
 
         <div className="mt-8 md:mt-14 pt-5 md:pt-6 border-t border-[#EFE2C0]/15 flex flex-col md:flex-row justify-between gap-2 t-meta text-[#EFE2C0]/55">
-          <span>© 2016–2026 Tangy Sessions. All rights reserved.</span>
+          <span>© 2026 Tangy Sessions. All rights reserved.</span>
           <nav aria-label="Policies" className="flex flex-wrap gap-x-5 md:gap-4">
             {POLICIES.map(([label, to]) => <Link key={to} to={to} className="inline-flex items-center min-h-11 md:min-h-0 hover:text-[#C89D35] underline underline-offset-2">{label}</Link>)}
           </nav>

@@ -114,7 +114,7 @@ export const RegistrationMark = ({ color = '#ECDCAF', className = '' }) => (
 );
 
 // 7. Paper label — a small taped/stapled rectangular tag for archival metadata
-// ("EST. 2016", "ISSUE 001", "SIDE A"...). Distinct from ArchiveStamp's inked
+// ("EST. 2026", "ISSUE 001", "SIDE A"...). Distinct from ArchiveStamp's inked
 // stamp look — this one reads as a printed sticker with a folded top edge.
 export const PaperLabel = ({ text, rotation = '-2deg', color = '#E9DECB', textColor = '#241A12', className = '' }) => (
   <div

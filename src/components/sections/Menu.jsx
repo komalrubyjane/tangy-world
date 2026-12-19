@@ -100,7 +100,7 @@ export const Menu = ({ isOpen, onClose }) => {
       <div className="flex justify-between items-end border-t-2 border-[#11100C] pt-4 font-mono text-[10px] tracking-widest text-[#11100C] relative z-10 uppercase">
         <div>
           HYDERABAD · INDIA<br/>
-          EST. 2016 // PRIVATE ARCHIVE
+          EST. 2026 // PRIVATE ARCHIVE
         </div>
         <div className="text-right">
           <span>33⅓ RPM // SIDE A</span>

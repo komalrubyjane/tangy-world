@@ -60,7 +60,7 @@ export const ArchivePage = () => {
             THE FULL<br/>ARCHIVE
           </h1>
           <p className="font-mono text-xs sm:text-sm text-[#E7D5A4]/80 tracking-widest max-w-3xl mx-auto leading-relaxed border-y border-[#C99A2E]/30 py-3 sm:py-4 uppercase">
-            EXPLORE RECORDINGS, 35MM CONTACT SHEETS, PERFORMANCE MEMORIES, AND HERITAGE ARCHIVES FROM 2016 TO PRESENT.
+            EXPLORE RECORDINGS, 35MM CONTACT SHEETS, PERFORMANCE MEMORIES, AND HERITAGE ARCHIVES SINCE 2026.
           </p>
 
           <SectionNav section="Archive" className="mt-6 sm:mt-8" />

@@ -49,7 +49,7 @@ export const SEO_ROUTES = [
   { path: '/diary/journal', title: 'Museum Journal', description: 'The interactive Tangy diary — turn each handwritten page.' },
   { path: '/diary/stories', title: 'Recent Stories', description: 'The latest field notes, session recaps and archive updates from the Tangy desk.' },
 
-  { path: '/archive', title: 'The Full Archive', description: 'Recordings, 35mm contact sheets, performance memories and heritage archives from Tangy Sessions, 2016 to the present.' },
+  { path: '/archive', title: 'The Full Archive', description: 'Recordings, 35mm contact sheets, performance memories and heritage archives from Tangy Sessions, since 2026.' },
   { path: '/archive/programmes', title: 'Programmes', description: 'Tangy Sessions programmes by year — the seasons and series every session belonged to.' },
   { path: '/archive/museum-timeline', title: 'Museum Timeline', description: 'The Tangy Sessions story as a museum timeline.' },
   { path: '/archive/past-memories', title: 'Past Memories', description: 'Moments from past Tangy Sessions.' },

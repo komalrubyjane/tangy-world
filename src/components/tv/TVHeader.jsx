@@ -36,7 +36,7 @@ export default function TVHeader({ tvState, channelNumber, isPowered }) {
           TANGY SESSIONS TV
         </div>
         <div style={{ fontSize: 'clamp(0.4rem, 1vw, 0.5rem)', letterSpacing: '0.2em', color: 'rgba(201,154,46,0.4)', marginTop: 1 }}>
-          LIVE ARCHIVE · EST.2025
+          LIVE ARCHIVE · EST.2026
         </div>
       </div>
 

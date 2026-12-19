@@ -215,14 +215,14 @@ export const History = () => {
         [ ✚ ] CROP MARK // EXHIBITION PANEL
       </div>
       <div className="absolute top-4 right-4 font-mono text-[10px] text-[#E7D5A4]/60 tracking-[0.25em] uppercase z-20 pointer-events-none hidden md:block">
-        33⅓ RPM STEREO // 10 YEARS ARCHIVE
+        33⅓ RPM STEREO // ARCHIVE EST. 2026
       </div>
 
       {/* SECTION HEADER */}
       <div className="relative w-full py-16 md:py-36 px-6 text-center bg-[#EFE2C0] paperTexture text-[#11100C] border-b-8 border-[#11100C] flex flex-col items-center justify-center">
         
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden opacity-10">
-          <span className="display text-[16vw] md:text-[22vw] leading-none text-[#11100C]">2016—2026</span>
+          <span className="display text-[16vw] md:text-[22vw] leading-none text-[#11100C]">2026</span>
         </div>
         <PatternBackground category="bandhani" index={1} size="cover" blend="normal" className="z-0" />
         <div className="hidden lg:block absolute -top-[10vw] -left-[8vw] w-[36vw] h-[36vw] max-w-none opacity-[0.12] animate-[spin_150s_linear_infinite] pointer-events-none">
@@ -238,13 +238,13 @@ export const History = () => {
           <ArchiveStamp text="EXHIBITION PANEL" rotation="-3deg" color="red" className="mb-4" />
 
           <h2 className="display text-5xl md:text-9xl text-[#11100C] leading-[0.85] tracking-tighter ink-bleed mb-6">
-            <RisographOffset colors={['#B5532A']} offsets={[[5, -4]]} opacity={0.28}>ARCHIVE / 2016–2026</RisographOffset><br/>
+            <RisographOffset colors={['#B5532A']} offsets={[[5, -4]]} opacity={0.28}>ARCHIVE / 2026</RisographOffset><br/>
             <span className="italic text-[#B94717] font-normal">THE CHRONOLOGY</span>
           </h2>
           <HandDrawnUnderline color="#B5532A" className="w-44 h-2.5 mx-auto -mt-3 mb-3 opacity-60" />
 
           <p className="font-mono text-xs md:text-sm text-[#11100C]/80 tracking-[0.25em] max-w-xl mx-auto uppercase border-t-2 border-[#11100C]/30 pt-4">
-            TEN YEARS OF MUSIC, PEOPLE, PLACES & STORIES.
+            MUSIC, PEOPLE, PLACES & STORIES.
           </p>
         </div>
 

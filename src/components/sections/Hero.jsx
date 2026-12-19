@@ -148,7 +148,7 @@ export const Hero = () => {
           <div className="grid grid-cols-2 md:grid-cols-3 items-start gap-4 archiveMetadata text-[#EFE2C0]/85">
             <div>
               <div>Hyderabad, India</div>
-              <div className="max-lg:[@media(max-height:720px)]:hidden">Est. 2016</div>
+              <div className="max-lg:[@media(max-height:720px)]:hidden">Est. 2026</div>
             </div>
             <div className="hidden md:block text-center tracking-[0.24em]">Live Music · Heritage · Culture</div>
             <div className="text-right">

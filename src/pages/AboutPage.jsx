@@ -25,7 +25,7 @@ export const AboutPage = () => {
 
         <div className="relative z-10">
           <span className="font-mono text-[10px] sm:text-xs text-[#C99A2E] tracking-[0.35em] uppercase font-bold mb-3 block">
-            ABOUT TANGY SESSIONS // EST. 2016 HYDERABAD
+            ABOUT TANGY SESSIONS // EST. 2026 HYDERABAD
           </span>
           <h1 className="display text-4xl sm:text-7xl md:text-9xl text-[#E7D5A4] leading-tight sm:leading-none ink-bleed uppercase mb-4 sm:mb-6">
             OUR STORY<br/>&amp; MANIFESTO
@@ -42,7 +42,7 @@ export const AboutPage = () => {
       <section className="bg-[#EFE2C0] paperTexture border-y-4 border-[#11100C] py-5 sm:py-7 px-[var(--gutter)] sm:px-4">
         <div className="grid grid-cols-2 gap-y-5 sm:gap-y-0 sm:grid-cols-4 max-w-5xl mx-auto text-center">
           {[
-            { num: '2016', label: 'FOUNDED' },
+            { num: '2026', label: 'FOUNDED' },
             { num: '32+', label: 'SESSIONS HOSTED' },
             { num: '3', label: 'HERITAGE VENUES' },
             { num: '12K+', label: 'MUSIC LOVERS REACHED' }

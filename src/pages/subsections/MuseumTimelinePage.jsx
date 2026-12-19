@@ -22,7 +22,7 @@ export const MuseumTimelinePage = () => {
             MUSEUM<br/>TIMELINE
           </h1>
           <p className="font-mono text-xs sm:text-sm text-[#E7D5A4]/80 tracking-widest max-w-3xl mx-auto leading-relaxed border-y border-[#C99A2E]/30 py-3 sm:py-4 uppercase">
-            TEN YEARS OF UNAMPLIFIED MUSIC IN HYDERABAD HERITAGE SPACES, MILESTONE BY MILESTONE.
+            UNAMPLIFIED MUSIC IN HYDERABAD HERITAGE SPACES, MILESTONE BY MILESTONE.
           </p>
         </div>
       </section>

@@ -14,13 +14,13 @@ export const FullStoryPage = () => {
         <div className="relative z-10">
           <PageCrumbs />
           <span className="font-mono text-[10px] sm:text-xs text-[#C99A2E] tracking-[0.35em] uppercase font-bold mb-3 mt-3 block">
-            THE COMPLETE TANGY SESSIONS STORY // EST. 2016
+            THE COMPLETE TANGY SESSIONS STORY // EST. 2026
           </span>
           <h1 className="display text-4xl sm:text-7xl md:text-8xl text-[#E7D5A4] leading-tight sm:leading-none ink-bleed uppercase mb-4 sm:mb-6">
             THE FULL STORY
           </h1>
           <p className="font-mono text-xs sm:text-sm text-[#E7D5A4]/80 tracking-widest max-w-3xl mx-auto leading-relaxed border-y border-[#C99A2E]/40 py-3 sm:py-4 uppercase">
-            ONE LONG READ. TEN YEARS. THREE HERITAGE SANCTUARIES. A CITY THAT STOPPED, LISTENED, AND REMEMBERED.
+            ONE LONG READ. THREE HERITAGE SANCTUARIES. A CITY THAT STOPPED, LISTENED, AND REMEMBERED.
           </p>
         </div>
       </section>
@@ -37,7 +37,7 @@ export const FullStoryPage = () => {
           <h2 className="display text-3xl sm:text-4xl mb-4 leading-tight">A REFUSAL TO GO GENERIC</h2>
           <div className="font-body text-sm sm:text-base leading-relaxed text-justify space-y-4">
             <p>
-              Tangy Sessions began in 2016 in a subterranean room in Hyderabad, with forty people, two subwoofers,
+              Tangy Sessions began in 2026 in a subterranean room in Hyderabad, with forty people, two subwoofers,
               and a cassette deck. It was not meant to become anything more than a single good night. But that
               first evening carried a feeling the founders couldn't shake: that live music in this city had grown
               loud, generic, and disposable — big speaker rigs and bigger venues, but smaller and smaller moments
@@ -61,8 +61,8 @@ export const FullStoryPage = () => {
               Our first real home was the Bansilalpet Stepwell in Secunderabad — a 17th-century water structure
               excavated from decades of rubble and neglect. Its tiered granite steps form a natural acoustic
               amphitheatre; sub-bass frequencies reflect off 350-year-old limestone walls with no amplifier
-              required. We staged our first full session there in 2016 to eleven listeners and one violinist.
-              By 2019, after a heritage conservation effort we helped champion, Bansilalpet reopened properly
+              required. We staged our first full session there in 2026 to eleven listeners and one violinist.
+              After a heritage conservation effort we helped champion, Bansilalpet reopened properly
               and became our flagship sanctuary.
             </p>
             <p>
@@ -94,15 +94,15 @@ export const FullStoryPage = () => {
             <p>
               None of this runs on founders alone. A rotating crew of volunteer photographers, sound engineers,
               backstage handlers, and ticketing staff — many of them students and early-career creatives from
-              across Hyderabad — build every session from load-in to the last encore. In 2021 we began a
+              across Hyderabad — build every session from load-in to the last encore. We began a
               systematic 35mm documentation practice, shooting a contact sheet of every night we host, so that
               a decade from now the archive can answer a simple question: what did it actually feel like to be
-              in that room. By 2026, that archive holds more than thirty sessions, three restored heritage
+              in that room. That archive holds more than thirty sessions, three restored heritage
               venues, and photographic, audio, and written records of a community that grew one unamplified
               night at a time.
             </p>
             <p>
-              We are still, at heart, the same refusal we started with in 2016: live music doesn't have to be
+              We are still, at heart, the same refusal we started with in 2026: live music doesn't have to be
               generic. It can be an archival story — connecting artist, architecture, and audience in a single
               unrepeatable moment. That is the whole of the Tangy Sessions mission, and it is why we keep
               digging up forgotten stepwells instead of building new stages.

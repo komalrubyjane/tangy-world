@@ -14,7 +14,7 @@ export const Manifesto = () => {
         <div className="flex flex-wrap justify-between gap-x-6 gap-y-1 archiveMetadata text-[#181614]/70 pb-3 border-b-[3px] border-double border-[#181614]/45">
           <span>Tangy Archive // Museum Exhibit</span>
           <span>Issue No. 02</span>
-          <span className="hidden sm:inline">Hyderabad · Est. 2016</span>
+          <span className="hidden sm:inline">Hyderabad · Est. 2026</span>
         </div>
 
         <div className="t-grid gap-y-0 mt-8 md:mt-14 items-start">
