@@ -20,12 +20,12 @@ const easeInOut = (t) => { const c = clamp(t); return c < 0.5 ? 4 * c ** 3 : 1 -
 const gauss = () => (Math.random() + Math.random() + Math.random()) / 1.5 - 1;
 const rgba = ([r, g, b], a) => `rgba(${r},${g},${b},${a})`;
 
-const CREAM = [255, 240, 214];
-const GOLD = [255, 190, 104];
-const TANGERINE = [255, 122, 56];
-const ROSE = [226, 84, 112];
-const VIOLET = [150, 124, 255];
-const ICE = [186, 212, 255];
+// Black and white only, like the logo: depth comes from shades of white.
+const WHITE = [255, 255, 255];
+const PALE = [225, 225, 225];
+const SILVER = [190, 190, 190];
+const ASH = [150, 150, 150];
+const SHADES = [WHITE, PALE, SILVER, ASH];
 
 function makeCanvas(w, h) {
   const c = document.createElement('canvas');
@@ -72,9 +72,8 @@ function logoPoints(logo, count) {
 
 export function createGalaxyScene(canvas, logo) {
   const ctx = canvas.getContext('2d');
-  const colors = [CREAM, GOLD, TANGERINE, ROSE, VIOLET, ICE];
-  const stars = colors.map((c) => glowSprite(c, 32, true));
-  const clouds = colors.map((c) => glowSprite(c, 256, false));
+    const stars = SHADES.map((c) => glowSprite(c, 32, true));
+  const clouds = SHADES.map((c) => glowSprite(c, 256, false));
 
   let W, H, dpr, logoSize, radius, glowLogo, shine, shineCtx, starScale;
 
@@ -88,11 +87,11 @@ export function createGalaxyScene(canvas, logo) {
     radius = W < H ? W * 0.74 : Math.min(W * 0.46, H * 0.72);
     starScale = Math.min(1.7, Math.max(1, radius / 330));
 
-    // The logo with a warm halo, blurred once here rather than every frame.
+    // The logo with a soft white halo, blurred once here rather than every frame.
     const px = logoSize * dpr;
     glowLogo = makeCanvas(px * 1.3, px * 1.3);
     const g = glowLogo.getContext('2d');
-    g.shadowColor = rgba(TANGERINE, 0.75);
+    g.shadowColor = rgba(WHITE, 0.5);
     g.shadowBlur = px * 0.07;
     g.drawImage(logo, px * 0.15, px * 0.15, px, px);
     shine = makeCanvas(px, px);
@@ -107,11 +106,7 @@ export function createGalaxyScene(canvas, logo) {
     const r = bulge ? Math.abs(gauss()) * 0.22 : 0.08 + 0.92 * Math.random() ** 0.8;
     const arm = (i % 2) * Math.PI + (i % 7 === 0 ? Math.PI / 2 : 0);
     const spread = bulge ? Math.random() * TAU : gauss() * (0.5 - 0.18 * r);
-    const roll = Math.random();
-    let color;
-    if (r < 0.26) color = roll < 0.6 ? 0 : 1;
-    else if (r < 0.6) color = roll < 0.4 ? 1 : roll < 0.75 ? 2 : 3;
-    else color = roll < 0.35 ? 3 : roll < 0.7 ? 4 : 5;
+    const color = Math.min(3, Math.floor(r * 2.2 + Math.random() * 1.4));
     return {
       r, color, tx, ty,
       angle: arm + spread + Math.log(r + 0.12) * 2.5,
@@ -126,13 +121,13 @@ export function createGalaxyScene(canvas, logo) {
 
   const dust = Array.from({ length: 26 }, (_, i) => {
     const r = 0.1 + (i / 26) * 0.85;
-    return { r, angle: (i % 2) * Math.PI + Math.log(r + 0.12) * 2.5 + gauss() * 0.2, color: r < 0.35 ? 1 : r < 0.6 ? 2 : r < 0.8 ? 3 : 4, size: 0.5 + Math.random() * 0.35 };
+    return { r, angle: (i % 2) * Math.PI + Math.log(r + 0.12) * 2.5 + gauss() * 0.2, color: r < 0.35 ? 1 : r < 0.65 ? 2 : 3, size: 0.5 + Math.random() * 0.35 };
   });
 
   const field = Array.from({ length: W < 768 ? 1300 : 2400 }, () => ({
     x: Math.random() * 2 - 1, y: Math.random() * 2 - 1, z: Math.random(),
     size: 0.45 + Math.random() ** 5 * 1.7, phase: Math.random() * TAU,
-    speed: 1.2 + Math.random() * 2.6, color: rgba(Math.random() < 0.25 ? GOLD : Math.random() < 0.4 ? ICE : CREAM, 1),
+    speed: 1.2 + Math.random() * 2.6, color: rgba(Math.random() < 0.6 ? WHITE : SILVER, 1),
   }));
 
   const cosR = Math.cos(ROLL);
@@ -174,8 +169,8 @@ export function createGalaxyScene(canvas, logo) {
     const x = (x0 + p * 0.75) * W;
     const y = y0 * H + p * 0.3 * W;
     const grad = ctx.createLinearGradient(x, y, x - len, y - len * 0.4);
-    grad.addColorStop(0, rgba(CREAM, 1));
-    grad.addColorStop(1, rgba(CREAM, 0));
+    grad.addColorStop(0, rgba(WHITE, 1));
+    grad.addColorStop(1, rgba(WHITE, 0));
     ctx.globalAlpha = Math.sin(p * Math.PI);
     ctx.strokeStyle = grad;
     ctx.lineWidth = 1.6;
@@ -198,7 +193,7 @@ export function createGalaxyScene(canvas, logo) {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.globalCompositeOperation = 'source-over';
     ctx.globalAlpha = 1;
-    ctx.fillStyle = '#07050a';
+    ctx.fillStyle = '#000';
     ctx.fillRect(0, 0, W, H);
     ctx.translate(W / 2, H / 2);
     ctx.globalCompositeOperation = 'lighter';
@@ -207,21 +202,21 @@ export function createGalaxyScene(canvas, logo) {
     const gather = easeInOut((time - GATHER_AT) / (GATHER_TIME + GATHER_SPREAD));
     const logoIn = easeInOut((time - LOGO_AT) / 0.6);
 
-    // Faint colour in deep space, which stays behind the logo.
+    // Faint haze in deep space, which stays behind the logo.
     const space = Math.max(W, H);
-    stamp(clouds[4], -W * 0.35, -H * 0.3, space * 0.9, 0.3 * open);
-    stamp(clouds[3], W * 0.38, H * 0.32, space * 0.95, 0.34 * open);
+    stamp(clouds[3], -W * 0.35, -H * 0.3, space * 0.9, 0.16 * open);
+    stamp(clouds[3], W * 0.38, H * 0.32, space * 0.95, 0.14 * open);
     drawField(time);
 
     // Glowing dust along the arms, and the bright core.
     for (const d of dust) {
       place(d.r, d.angle, 0, open, time, pos);
-      stamp(clouds[d.color], pos.x, pos.y, d.size * radius, 0.24 * open * (1 - gather));
+      stamp(clouds[d.color], pos.x, pos.y, d.size * radius, 0.2 * open * (1 - gather));
     }
     const flare = Math.sin(clamp((time - LOGO_AT + 0.3) / 1.1) * Math.PI);
-    stamp(clouds[1], 0, 0, radius * 0.95 * open, 0.75 * open * (1 - gather));
+    stamp(clouds[1], 0, 0, radius * 0.95 * open, 0.5 * open * (1 - gather));
     stamp(clouds[0], 0, 0, radius * 0.42 * open, 1.4 * open * (1 - gather));
-    stamp(clouds[2], 0, 0, logoSize * 1.9, 0.3 * gather + 0.2 * logoIn + 0.4 * flare);
+    stamp(clouds[2], 0, 0, logoSize * 1.9, 0.12 * gather + 0.06 * logoIn + 0.25 * flare);
 
     // The galaxy's stars, each flying to its own point of the logo.
     for (const s of galaxy) {
@@ -256,9 +251,9 @@ export function createGalaxyScene(canvas, logo) {
         const px = shine.width;
         const at = (sweep * 1.8 - 0.4) * px;
         const band = shineCtx.createLinearGradient(at - px * 0.16, 0, at + px * 0.16, px * 0.12);
-        band.addColorStop(0, rgba(TANGERINE, 0));
-        band.addColorStop(0.5, rgba(GOLD, 1));
-        band.addColorStop(1, rgba(TANGERINE, 0));
+        band.addColorStop(0, rgba(ASH, 0));
+        band.addColorStop(0.5, rgba(ASH, 1));
+        band.addColorStop(1, rgba(ASH, 0));
         shineCtx.globalCompositeOperation = 'copy';
         shineCtx.drawImage(logo, 0, 0, px, px);
         shineCtx.globalCompositeOperation = 'source-in';

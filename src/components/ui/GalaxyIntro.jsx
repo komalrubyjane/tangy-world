@@ -97,7 +97,7 @@ export function GalaxyIntro() {
       onClick={leave}
       className="fixed inset-0 z-[1000000] overflow-hidden select-none"
       style={{
-        background: '#07050a',
+        background: '#000',
         touchAction: 'none',
         opacity: leaving ? 0 : 1,
         transform: leaving ? 'scale(1.12)' : 'none',
