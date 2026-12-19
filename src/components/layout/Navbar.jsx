@@ -6,6 +6,7 @@ import { useLenis } from './LenisProvider';
 import { HOME_CHAPTERS } from '../../data/homeChapters';
 import { NAV_SECTIONS, sectionFor } from '../../config/siteNav';
 import { LAUNCH_MODE } from '../../config/launch';
+import { markIntroPlayed } from '../../lib/introPlayed';
 import { AnnouncementInbox } from '../announcements/AnnouncementInbox';
 
 export const Navbar = () => {
@@ -89,11 +90,13 @@ export const Navbar = () => {
   return (
     <header className="fixed top-0 left-0 right-0 z-[9999] bg-[#181614] border-b border-[#EFE2C0]/12 px-[var(--gutter)] md:px-8 py-3 flex items-center justify-between text-[#EFE2C0] font-mono text-[10px] md:text-[11px] tracking-widest">
       
-      {/* LEFT: BRAND LOGO */}
+      {/* LEFT: BRAND LOGO — refreshes: a full page load of the home page, so
+          everything is fetched again, without replaying the opening intro. */}
       <Link
         to="/"
-        onClick={onLinkClick}
-        aria-label="Tangy Sessions, home"
+        reloadDocument
+        onClick={() => { markIntroPlayed(); onLinkClick(); }}
+        aria-label="Tangy Sessions, refresh and go to home"
         className="relative flex items-center gap-2.5 group before:absolute before:-inset-1 before:content-['']"
       >
         <img

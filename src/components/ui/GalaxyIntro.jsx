@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { hasIntroPlayed, markIntroPlayed } from '../../lib/introPlayed';
 import { createGalaxyScene, INTRO_SECONDS } from './galaxyScene';
 
-const PLAYED_KEY = 'tangyIntroPlayed';
 const LOGO_SRC = '/brand/tangy-logo-mark.png';
 const FADE_MS = 600;
 
@@ -10,11 +10,7 @@ const FADE_MS = 600;
 function shouldPlay() {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
   if ((window.history.state?.idx ?? 0) > 0) return false;
-  try {
-    return sessionStorage.getItem(PLAYED_KEY) !== '1';
-  } catch {
-    return true;
-  }
+  return !hasIntroPlayed();
 }
 
 /**
@@ -79,11 +75,7 @@ export function GalaxyIntro() {
 
   useEffect(() => {
     if (phase !== 'leaving') return undefined;
-    try {
-      sessionStorage.setItem(PLAYED_KEY, '1');
-    } catch {
-      // storage unavailable: it plays again next time
-    }
+    markIntroPlayed();
     const t = setTimeout(() => setPhase('done'), FADE_MS);
     return () => clearTimeout(t);
   }, [phase]);
@@ -95,8 +87,13 @@ export function GalaxyIntro() {
       data-galaxy-intro={phase}
       aria-hidden="true"
       onClick={leave}
-      className="fixed inset-0 z-[1000000] overflow-hidden select-none"
+      className="select-none"
+      // Layout is inline so the intro covers the page even before the CSS loads.
       style={{
+        position: 'fixed',
+        inset: 0,
+        zIndex: 1000000,
+        overflow: 'hidden',
         background: '#000',
         touchAction: 'none',
         opacity: leaving ? 0 : 1,
@@ -104,7 +101,7 @@ export function GalaxyIntro() {
         transition: `opacity ${FADE_MS}ms ease-in, transform ${FADE_MS}ms ease-in`,
       }}
     >
-      <canvas ref={canvasRef} className="block h-full w-full" />
+      <canvas ref={canvasRef} style={{ display: 'block', width: '100%', height: '100%' }} />
     </div>
   );
 }
