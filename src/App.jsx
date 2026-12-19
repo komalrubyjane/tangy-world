@@ -19,6 +19,7 @@ import { CustomCursor } from './components/ui/CustomCursor';
 import { Navbar } from './components/layout/Navbar';
 import { Menu } from './components/sections/Menu';
 import { MicNavRail } from './components/ui/MicNavRail';
+import { GalaxyIntro } from './components/ui/GalaxyIntro';
 
 // Museum Interactive Modals & Dock
 import { CassetteSoundArchiveModal } from './components/museum/CassetteSoundArchiveModal';
@@ -232,6 +233,9 @@ function MainWorld() {
 
       {/* UNIFIED SINGLE MASTER SITE EXPERIENCE FOR ALL SCREEN SIZES */}
       <>
+        {/* Opening intro: stars and galaxy forming the logo, once per visit */}
+        <GalaxyIntro />
+
         {/* Fixed 1970s Printed Navbar */}
         <Navbar onOpenProgramme={() => setIsProgrammeOpen(true)} />
 
